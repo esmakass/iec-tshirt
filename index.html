@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
 <meta name="description" content="The IEC Engineering Club shirt in 3D, for presenting sponsor spots: turn the shirt and try a sponsor's logo on it.">
 <meta property="og:title" content="IEC Shirt Sponsorship">
 <meta property="og:description" content="Turn the 3D IEC Engineering Club shirt and pick the spot for your logo.">
@@ -17,10 +18,11 @@
 <style>
 /* Layout: one-screen tool. The shirt turns on a photo-studio stage at the left; the sponsor spots and the request form sit in a panel on the right, stacked under the stage on phones. */
 :root {
-  --bg: #e8edf4;
-  --stage: #e9edf2;
-  --stage-hi: #ffffff;
-  --stage-lo: #d3dae3;
+  --bg: #eceef1;
+  --stage: #e7e6e2;
+  --stage-hi: #fbfaf8;
+  --stage-lo: #cfcdc7;
+  --floor: rgba(40, 36, 30, 0.10);
   --panel: #ffffff;
   --fg: #0f2f52;
   --muted: #4f627a;
@@ -38,12 +40,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a1626; --stage: #142a44; --stage-hi: #23405f; --stage-lo: #0c1b2e; --panel: #102440; --fg: #e7eef7; --muted: #a3b4c8; --line: #233a59;
+    --bg: #0b1420; --stage: #1c1f24; --stage-hi: #3a3e45; --stage-lo: #121418; --floor: rgba(0, 0, 0, 0.35); --panel: #102440; --fg: #e7eef7; --muted: #a3b4c8; --line: #233a59;
     --accent: #8db3dc; --accent-fg: #0a1626; --accent-soft: #17314f; --honey: #ecc246; --ok: #7cc293; --ok-soft: #16301f; --warn: #f0a596; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0a1626; --stage: #142a44; --stage-hi: #23405f; --stage-lo: #0c1b2e; --panel: #102440; --fg: #e7eef7; --muted: #a3b4c8; --line: #233a59;
+  --bg: #0b1420; --stage: #1c1f24; --stage-hi: #3a3e45; --stage-lo: #121418; --floor: rgba(0, 0, 0, 0.35); --panel: #102440; --fg: #e7eef7; --muted: #a3b4c8; --line: #233a59;
   --accent: #8db3dc; --accent-fg: #0a1626; --accent-soft: #17314f; --honey: #ecc246; --ok: #7cc293; --ok-soft: #16301f; --warn: #f0a596; color-scheme: dark;
 }
 html, body { height: 100%; }
@@ -65,7 +67,7 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .bar { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.mark { font: 700 20px/1 var(--display); letter-spacing: 0.02em; padding: 6px 9px; border: 2px solid var(--fg); border-radius: 4px; }
+.mark { font: 700 20px/1 var(--display); letter-spacing: 0.02em; padding: 6px 9px 5px; border: 2px solid var(--fg); border-radius: 4px; box-shadow: inset 0 -3px 0 var(--honey); }
 .brand-name { font: 600 12px/1.3 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
 .seg button { border: 0; background: transparent; padding: 7px 12px; cursor: pointer; font: 600 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--muted); }
@@ -75,9 +77,12 @@ button, input, textarea { font: inherit; color: inherit; }
 .stage {
   position: relative; min-height: 0; border-radius: 14px; overflow: hidden;
   background:
-    linear-gradient(to bottom, transparent 72%, rgba(15, 47, 82, 0.05) 100%),
-    radial-gradient(110% 80% at 50% 30%, var(--stage-hi) 0%, var(--stage) 55%, var(--stage-lo) 100%);
+    linear-gradient(to bottom, transparent 70%, var(--floor) 100%),
+    radial-gradient(60% 55% at 50% 42%, var(--stage-hi) 0%, transparent 70%),
+    radial-gradient(120% 90% at 50% 40%, var(--stage) 40%, var(--stage-lo) 100%);
 }
+/* a thin horizon where the studio wall meets the floor */
+.stage::before { content: ""; position: absolute; left: 0; right: 0; top: 80%; height: 1px; background: linear-gradient(to right, transparent, var(--floor) 30%, var(--floor) 70%, transparent); pointer-events: none; }
 #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 #gl.pointing { cursor: pointer; }
 #fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 56px 12px; }
@@ -86,7 +91,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; border: 1px solid #9aa5b1; vertical-align: -1px; }
 .swatch.gift { border-color: var(--honey); box-shadow: 0 0 0 1.5px var(--honey); }
 .stage-bottom { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.hint { font: 500 12px/1.3 var(--mono); color: var(--muted); }
+.hint { font: 500 12px/1.3 var(--mono); color: var(--muted); text-align: right; }
 
 .panel { min-height: 0; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px 26px; display: flex; flex-direction: column; gap: 18px; }
 .panel h1 { margin: 0; font: 700 26px/1.12 var(--display); text-wrap: balance; letter-spacing: -0.01em; }
@@ -131,8 +136,20 @@ button, input, textarea { font: inherit; color: inherit; }
 
 @media (max-width: 860px) {
   .app { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
-  .stage { height: 64svh; min-height: 380px; }
+  .stage { height: 72svh; min-height: 420px; }
   .panel { overflow: visible; }
+}
+@media (max-width: 520px) {
+  .bar { flex-wrap: nowrap; }
+  .brand { flex: 1 1 auto; }
+  .bar > .seg { flex: none; }
+  .stage { height: clamp(420px, 128vw, 72svh); }
+  .view { padding: 7px 9px; font-size: 11px; letter-spacing: 0.03em; }
+  .views { gap: 5px; }
+  .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; letter-spacing: 0.08em; }
+  .panel { padding: 20px 16px 22px; }
+  .panel h1 { font-size: 23px; }
+  .hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .spot label { transition: none; } }
 /* Presenting: the shirt fills the screen for a meeting; the bar and the panel step aside. */
@@ -327,7 +344,7 @@ const SPOTS = [
 // Each print is [image, x, y, width, height] in inches; back prints are placed as seen from behind.
 const DESIGNS = {
   B: { front: ['art/B_front_seal.png', 0.6, 3.0, 6.0, 5.9], back: ['art/B_back.png', -5.75, 6.1, 11.5, 9.5], nape: ['art/NAPE_B.png', -1.53, 2.45, 3.06, 1.2], fabric: '#f7f7f5', rib: 0xe9ecf0, inner: 0xd9dee5, sheen: '#ffffff', exposure: 0.86, mock: 'mock/B2.jpg' },
-  G: { front: ['art/G_front.png', 1.7, 4.1, 3.8, 3.8], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 1.0, mock: 'mock/G.jpg', dark: true },
+  G: { front: ['art/G_front.png', 1.7, 4.1, 3.8, 3.8], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
 };
 // P: the gift shirt, the black shirt that the 10 members who fill their IEC Pass get, with the round IEC PASS stamp
 // beside the IUS print under the collar.
@@ -452,7 +469,7 @@ $('logoClear').addEventListener('click', () => {
 });
 
 // ---------- textures
-const PPI = (Math.min(innerWidth, innerHeight) < 700 ? 48 : 72), TW = Math.round(35 * PPI), TH = Math.round(30 * PPI);
+const PPI = (Math.min(innerWidth, innerHeight) < 700 ? 60 : 96), TW = Math.round(35 * PPI), TH = Math.round(30 * PPI);
 const canvases = { front: document.createElement('canvas'), back: document.createElement('canvas') };
 for (const c of Object.values(canvases)) { c.width = TW; c.height = TH; }
 const images = {}, loading = {};
@@ -494,10 +511,10 @@ function spotFrame(g, s, side) {
   }
   g.translate(s.rect[0], s.rect[1]); return [s.rect[2], s.rect[3]];
 }
-// Spot colours on the white and on the black shirt.
+// Spot colours on the white and on the black shirt. On the black shirt a chosen spot turns honey, the club's accent.
 const SPOT_INK = {
-  light: { idle: 'rgba(233,241,250,0.93)', hot: '#dbe8f6', sel: '#154a7f', taken: '#d9dde3', line: '#154a7f', lineTaken: '#9aa5b1', text: '#154a7f', textTaken: '#6b7682' },
-  dark: { idle: 'rgba(255,255,255,0.1)', hot: 'rgba(255,255,255,0.2)', sel: '#2f6db0', taken: 'rgba(255,255,255,0.06)', line: '#ffffff', lineTaken: '#6b7682', text: '#ffffff', textTaken: '#8a96a3' },
+  light: { idle: 'rgba(233,241,250,0.93)', hot: '#dbe8f6', sel: '#154a7f', selText: '#ffffff', taken: '#d9dde3', line: '#154a7f', lineTaken: '#9aa5b1', text: '#154a7f', textTaken: '#6b7682' },
+  dark: { idle: 'rgba(255,255,255,0.05)', hot: 'rgba(217,169,42,0.22)', sel: '#d9a92a', selText: '#161616', taken: 'rgba(255,255,255,0.06)', line: 'rgba(255,255,255,0.6)', lineTaken: '#6b7682', text: 'rgba(255,255,255,0.78)', textTaken: '#8a96a3' },
 };
 // An image fitted inside a spot: a sponsor's logo, or a logo tried on during a presentation.
 function drawFitted(g, s, side, im) {
@@ -531,7 +548,7 @@ function drawSpot(g, s, side) {
   const tw = g.measureText(word).width;
   if (tw > W * 0.8) { fs *= (W * 0.8) / tw; g.font = `700 ${fs}px "Space Grotesk"`; g.letterSpacing = `${fs * 0.16}px`; }
   const ms = Math.max(9, Math.min(H * 0.12, fs * 0.42));
-  g.fillStyle = sel ? '#ffffff' : taken ? ink.textTaken : ink.text;
+  g.fillStyle = sel ? ink.selText : taken ? ink.textTaken : ink.text;
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   const gap = H * 0.08, block = fs * 0.72 + gap + ms * 0.72, top = (H - block) / 2;
   g.fillText(word, W / 2 + fs * 0.08, top + fs * 0.72);
@@ -709,7 +726,9 @@ function init3d() {
   Object.assign(key.shadow.camera, { left: -22, right: 22, top: 24, bottom: -24, near: 10, far: 140 });
   key.shadow.bias = -0.0004; key.shadow.normalBias = 0.04;
   scene.add(key);
-  const rimL = new THREE.DirectionalLight(0xdfe9ff, 0.5); rimL.position.set(40, 12, -50); scene.add(rimL);
+  const rimL = new THREE.DirectionalLight(0xdfe9ff, 0.55); rimL.position.set(40, 12, -50); scene.add(rimL);
+  const rimR = new THREE.DirectionalLight(0xfff1dc, 0.45); rimR.position.set(-44, 18, -40); scene.add(rimR);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.14); fill.position.set(36, 4, 42); scene.add(fill);
   const knit = knitNormalMap(), d = DESIGNS[state.design];
   garment = buildGarment(garmentData);
   for (const p of garment.panels) {
@@ -728,7 +747,7 @@ function init3d() {
   // soft contact shadow under the hem
   const sc = document.createElement('canvas'); sc.width = sc.height = 128;
   const sg = sc.getContext('2d'), grd = sg.createRadialGradient(64, 64, 4, 64, 64, 64);
-  grd.addColorStop(0, 'rgba(15,47,82,0.26)'); grd.addColorStop(1, 'rgba(15,47,82,0)');
+  grd.addColorStop(0, 'rgba(20,18,15,0.34)'); grd.addColorStop(1, 'rgba(20,18,15,0)');
   sg.fillStyle = grd; sg.fillRect(0, 0, 128, 128);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(34, 12), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = Y0 - 30.95; scene.add(shadow);
@@ -755,7 +774,7 @@ function init3d() {
 }
 function fitDistance() {
   const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight), t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  return Math.max(18 / t, 19.5 / (t * aspect)) + 6;
+  return aspect < 0.8 ? Math.max(17.2 / t, 15.6 / (t * aspect)) + 1 : Math.max(17.2 / t, 19 / (t * aspect)) + 2; // phones: the sleeves may reach the edges
 }
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
