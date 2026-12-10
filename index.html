@@ -221,7 +221,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const TAKEN = ['chest']; // ids of spots already promised to a sponsor
-// Logos shown on taken spots: [on the white shirt, on the black shirt].
+// Logos shown on taken spots: [on the white shirt, on the black shirt]. The right chest is Alma Ras.
 const SPONSOR_LOGOS = { chest: ['art/sponsor_almaras_dark.png', 'art/sponsor_almaras_light.png'] };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -229,18 +229,18 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T = {
   en: {
     city: 'Sarajevo', stageTitle: 'The IEC shirt in 3D',
-    title: 'Put your logo on the IEC shirt',
-    lede: 'IEC Engineering Club members wear this shirt. Most buy it from the club, and the most active members win it by collecting 10 stamps at club events. Choose a spot and upload your logo to see it on the shirt right away.',
-    spotsTitle: 'Sponsor spots', count: n => `Selected: ${n}`, available: 'Available', taken: 'Taken',
+    title: 'IEC Engineering Club Shirt',
+    lede: 'Official black t-shirt design for IEC Engineering Club members in Sarajevo. Drag to turn the 3D shirt and inspect the front and back.',
+    spotsTitle: 'Sponsor', count: n => `Selected: ${n}`, available: 'Available', taken: 'Active',
     design: 'Shirt', designs: { B: 'White', G: 'Black', P: 'Gift (10/10)' },
-    front: 'Front', back: 'Back', spin: 'Rotate', drag: 'Drag to turn the shirt. Tap a spot to choose it.',
+    front: 'Front', back: 'Back', spin: 'Rotate', drag: 'Drag to turn the shirt.',
     tryTitle: 'Try a logo', tryHelp: 'Choose one or more spots, then upload the logo. It shows only in this browser and is not sent anywhere.',
     tryUpload: 'Upload logo', tryWhite: 'Print in white', tryClear: 'Remove logo', tryError: 'This file could not be opened. Try PNG, JPG, SVG or WebP.',
     present: 'Present', exitPresent: 'Exit', keys: '← → turn · F front · B back · Esc exit',
     fine: 'Sizes are print sizes on an adult L shirt.',
     spots: {
       front: ['Front chest, main sponsor', 'The largest spot, in the middle of the chest.'],
-      chest: ['Right chest', 'A small spot across from the club logo.'],
+      chest: ['Right chest — Alma Ras', 'Official sponsor placement.'],
       lower: ['Lower back', 'Under the big back print.'],
       lsleeve: ['Left sleeve', 'Outer side of the left sleeve.'],
       rsleeve: ['Right sleeve', 'Outer side of the right sleeve.'],
@@ -248,18 +248,18 @@ const T = {
   },
   tr: {
     city: 'Saraybosna', stageTitle: 'IEC tişörtü 3D',
-    title: 'Logonuzu IEC tişörtüne koyun',
-    lede: 'Bu tişörtü IEC Engineering Club üyeleri giyer. Üyelerin çoğu onu kulüpten satın alır, en aktif üyeler ise kulüp etkinliklerinde 10 damga toplayarak kazanır. Bir alan seçip logonuzu yükleyin; tişörtte nasıl durduğunu hemen görün.',
-    spotsTitle: 'Sponsor alanları', count: n => `Seçilen: ${n}`, available: 'Boş', taken: 'Dolu',
+    title: 'IEC Engineering Club Tişörtü',
+    lede: 'Saraybosna IEC Engineering Club üyeleri için hazırlanan resmi siyah tişört tasarımı. Ön ve arka yüzü incelemek için 3D tişörtü çevirin.',
+    spotsTitle: 'Sponsor', count: n => `Seçilen: ${n}`, available: 'Boş', taken: 'Aktif',
     design: 'Tişört', designs: { B: 'Beyaz', G: 'Siyah', P: 'Hediye (10/10)' },
-    front: 'Ön', back: 'Arka', spin: 'Döndür', drag: 'Tişörtü çevirmek için sürükleyin. Seçmek için bir alana dokunun.',
+    front: 'Ön', back: 'Arka', spin: 'Döndür', drag: 'Tişörtü çevirmek için sürükleyin.',
     tryTitle: 'Logo deneme', tryHelp: 'Bir ya da daha fazla alan seçin, sonra logoyu yükleyin. Logo yalnızca bu tarayıcıda görünür, hiçbir yere gönderilmez.',
     tryUpload: 'Logo yükle', tryWhite: 'Beyaz baskı', tryClear: 'Logoyu kaldır', tryError: 'Bu dosya açılamadı. PNG, JPG, SVG ya da WebP deneyin.',
     present: 'Sunum', exitPresent: 'Çık', keys: '← → çevir · F ön · B arka · Esc çık',
     fine: 'Ölçüler, yetişkin L beden tişörtteki baskı ölçüleridir.',
     spots: {
       front: ['Ön göğüs, ana sponsor', 'En büyük alan, göğsün ortasında.'],
-      chest: ['Sağ göğüs', 'Kulüp logosunun karşısında küçük bir alan.'],
+      chest: ['Sağ göğüs — Alma Ras', 'Resmi sponsor alanı.'],
       lower: ['Sırt altı', 'Büyük sırt baskısının altında.'],
       lsleeve: ['Sol kol', 'Sol kolun dış yüzü.'],
       rsleeve: ['Sağ kol', 'Sağ kolun dış yüzü.'],
@@ -267,18 +267,18 @@ const T = {
   },
   bs: {
     city: 'Sarajevo', stageTitle: 'IEC majica u 3D',
-    title: 'Stavite svoj logo na IEC majicu',
-    lede: 'Ovu majicu nose članovi IEC Engineering Cluba. Većina članova je kupi od kluba, a najaktivniji je osvoje skupljanjem 10 pečata na događajima kluba. Odaberite mjesto i učitajte svoj logo da ga odmah vidite na majici.',
-    spotsTitle: 'Sponzorska mjesta', count: n => `Odabrano: ${n}`, available: 'Slobodno', taken: 'Zauzeto',
+    title: 'IEC Engineering Club Majica',
+    lede: 'Službeni dizajn crne majice za članove IEC Engineering Cluba u Sarajevu. Povucite da okrenete 3D majicu i pogledate prednji i zadnji dio.',
+    spotsTitle: 'Sponzor', count: n => `Odabrano: ${n}`, available: 'Slobodno', taken: 'Aktivno',
     design: 'Majica', designs: { B: 'Bijela', G: 'Crna', P: 'Poklon (10/10)' },
-    front: 'Naprijed', back: 'Leđa', spin: 'Okreći', drag: 'Povucite da okrenete majicu. Dodirnite mjesto da ga odaberete.',
+    front: 'Naprijed', back: 'Leđa', spin: 'Okreći', drag: 'Povucite da okrenete majicu.',
     tryTitle: 'Probajte logo', tryHelp: 'Odaberite jedno ili više mjesta, a zatim učitajte logo. Logo se vidi samo u ovom pregledniku i nigdje se ne šalje.',
     tryUpload: 'Učitaj logo', tryWhite: 'Bijela štampa', tryClear: 'Ukloni logo', tryError: 'Ova datoteka se ne može otvoriti. Probajte PNG, JPG, SVG ili WebP.',
     present: 'Prezentacija', exitPresent: 'Izađi', keys: '← → okreni · F naprijed · B leđa · Esc izlaz',
     fine: 'Mjere su veličine printa na majici veličine L za odrasle.',
     spots: {
       front: ['Prsa, glavni sponzor', 'Najveće mjesto, na sredini prsa.'],
-      chest: ['Desna strana prsa', 'Malo mjesto nasuprot logotipu kluba.'],
+      chest: ['Desna strana prsa — Alma Ras', 'Službeno sponzorsko mjesto.'],
       lower: ['Donji dio leđa', 'Ispod velikog printa na leđima.'],
       lsleeve: ['Lijevi rukav', 'Vanjska strana lijevog rukava.'],
       rsleeve: ['Desni rukav', 'Vanjska strana desnog rukava.'],
@@ -340,7 +340,7 @@ const SPOTS = [
 // Each print is [image, x, y, width, height] in inches; back prints are placed as seen from behind.
 const DESIGNS = {
   B: { front: ['art/B_front_seal.png', 0.6, 3.0, 6.0, 5.9], back: ['art/B_back.png', -5.75, 6.1, 11.5, 9.5], nape: ['art/NAPE_B.png', -1.53, 2.45, 3.06, 1.2], fabric: '#f7f7f5', rib: 0xe9ecf0, inner: 0xd9dee5, sheen: '#ffffff', exposure: 0.86, mock: 'mock/B2.jpg' },
-  G: { front: ['art/G_front.png', 1.4, 5.0, 4.5, 1.8], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
+  G: { front: ['art/G_front.png', -4.6, 8.0, 9.2, 4.2], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
 };
 // P: the gift shirt, the black shirt that the 10 members who fill their IEC Pass get, with the round IEC PASS stamp
 // beside the IUS print under the collar.
@@ -578,8 +578,7 @@ function paint(side) {
   g.fillStyle = d.fabric; g.fillRect(0, 0, TW, TH);
   g.setTransform(PPI, 0, 0, PPI, 17.5 * PPI, 0.5 * PPI);
   g.imageSmoothingQuality = 'high';
-  if (d[side]) { const [src, x, y, w, h] = d[side];
-  if (images[src]) g.drawImage(images[src], x, y, w, h); }
+  if (d[side]) { const [src, x, y, w, h] = d[side]; if (images[src]) g.drawImage(images[src], x, y, w, h); }
   if (side === 'back' && images[d.nape[0]]) g.drawImage(images[d.nape[0]], ...d.nape.slice(1));
   if (side === 'back' && d.stamp && images[d.stamp[0]]) g.drawImage(images[d.stamp[0]], ...d.stamp.slice(1));
   stitches(g, side, d);
