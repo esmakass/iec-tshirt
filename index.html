@@ -6,12 +6,12 @@
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
-<meta name="description" content="The IEC Engineering Club shirt in 3D, for presenting sponsor spots: turn the shirt and try a sponsor's logo on it.">
-<meta property="og:title" content="IEC Shirt Sponsorship">
-<meta property="og:description" content="Turn the 3D IEC Engineering Club shirt and pick the spot for your logo.">
+<meta name="description" content="IEC Engineering Club (Sarajevo) official black t-shirt and 10/10 IEC Pass reward edition in 3D.">
+<meta property="og:title" content="IEC Engineering Club Shirt">
+<meta property="og:description" content="Turn the 3D IEC Engineering Club t-shirt and inspect the club edition and 10/10 IEC Pass reward edition.">
 <meta property="og:image" content="https://esmakass.github.io/iec-tshirt/mock/G.jpg">
 <meta property="og:type" content="website">
-<title>IEC Shirt Sponsorship</title>
+<title>IEC Engineering Club Shirt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
@@ -48,7 +48,7 @@
   --bg: #0b1420; --stage: #1c1f24; --stage-hi: #3a3e45; --stage-lo: #121418; --floor: rgba(0, 0, 0, 0.35); --panel: #102440; --fg: #e7eef7; --muted: #a3b4c8; --line: #233a59;
   --accent: #8db3dc; --accent-fg: #0a1626; --accent-soft: #17314f; --honey: #ecc246; --ok: #7cc293; --ok-soft: #16301f; --warn: #f0a596; color-scheme: dark;
 }
-html, body { height: 100%; }
+html, body { height: 100%; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
 body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); }
 * { box-sizing: border-box; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -134,34 +134,30 @@ button, input, textarea { font: inherit; color: inherit; }
 .fine { margin: 0; font-size: 12px; color: var(--muted); }
 .fine a { color: var(--accent); }
 
-.fit-box { border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; background: transparent; }
-.fit-box summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font: 600 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.fit-box summary::-webkit-details-marker { display: none; }
-.fit-box summary::after { content: "▾"; font-size: 13px; transition: transform .15s; }
-.fit-box:not([open]) summary::after { transform: rotate(-90deg); }
-.fit-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-.fit-row { display: flex; flex-direction: column; gap: 3px; }
-.fit-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; }
-.fit-head span { font-weight: 500; }
-.fit-head output { font: 600 11.5px/1 var(--mono); color: var(--accent); font-variant-numeric: tabular-nums; }
-.fit-row input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; height: 18px; }
-.fit-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-
 @media (max-width: 860px) {
-  .app { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
-  .stage { height: 72svh; min-height: 420px; }
+  .app { height: auto; min-height: 100%; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 10px; padding-block: 10px 18px; }
+  .stage { height: clamp(440px, 68svh, 620px); min-height: 430px; }
   .panel { overflow: visible; }
 }
 @media (max-width: 520px) {
-  .bar { flex-wrap: nowrap; }
-  .brand { flex: 1 1 auto; }
+  .app { padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
+  .bar { flex-wrap: nowrap; gap: 8px; }
+  .brand { flex: 1 1 auto; gap: 8px; }
+  .mark { font-size: 17px; padding: 5px 8px 4px; }
   .bar > .seg { flex: none; }
-  .stage { height: clamp(420px, 128vw, 72svh); }
-  .view { padding: 7px 9px; font-size: 11px; letter-spacing: 0.03em; }
-  .views { gap: 5px; }
-  .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; letter-spacing: 0.08em; }
-  .panel { padding: 20px 16px 22px; }
-  .panel h1 { font-size: 23px; }
+  .bar > .seg button { padding: 8px 10px; font-size: 11px; }
+  .stage { height: clamp(440px, 122vw, 68svh); border-radius: 12px; }
+  .stage-top { top: 10px; left: 10px; right: 10px; justify-content: center; }
+  .stage-top .label { display: none; }
+  .stage-top .seg { max-width: 100%; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
+  .stage-top .seg button { padding: 9px 13px; font-size: 11.5px; white-space: nowrap; }
+  .stage-bottom { left: 10px; right: 10px; bottom: 10px; justify-content: center; }
+  .views { gap: 6px; justify-content: center; width: 100%; }
+  .view { padding: 9px 12px; font-size: 11.5px; letter-spacing: 0.03em; background: color-mix(in srgb, var(--panel) 90%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; letter-spacing: 0.07em; }
+  .panel { padding: 18px 15px 20px; border-radius: 12px; gap: 14px; }
+  .panel h1 { font-size: 22px; }
+  .lede { font-size: 14px; }
   .hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .spot label { transition: none; } }
@@ -209,21 +205,6 @@ body.presenting .stage { height: 100vh; height: 100svh; min-height: 0; border-ra
       <ul class="spots" id="spots"></ul>
     </div>
 
-    <details class="fit-box" id="fitBox" open>
-      <summary data-t="fitTitle"></summary>
-      <div class="fit-list" id="fitControls">
-        <label class="fit-row"><div class="fit-head"><span data-t="fitChest"></span><output id="out-chest"></output></div><input id="fit-chest" type="range" min="65" max="105" step="1"></label>
-        <label class="fit-row"><div class="fit-head"><span data-t="fitShoulder"></span><output id="out-shoulder"></output></div><input id="fit-shoulder" type="range" min="70" max="105" step="1"></label>
-        <label class="fit-row"><div class="fit-head"><span data-t="fitLength"></span><output id="out-length"></output></div><input id="fit-length" type="range" min="70" max="105" step="1"></label>
-        <label class="fit-row"><div class="fit-head"><span data-t="fitSleeve"></span><output id="out-sleeve"></output></div><input id="fit-sleeve" type="range" min="0" max="35" step="1"></label>
-        <label class="fit-row"><div class="fit-head"><span data-t="fitDepth"></span><output id="out-depth"></output></div><input id="fit-depth" type="range" min="50" max="100" step="1"></label>
-      </div>
-      <div class="fit-actions">
-        <button class="btn small ghost" type="button" id="fitReset" data-t="fitReset"></button>
-        <button class="btn small" type="button" id="fitCopy" data-t="fitCopy"></button>
-      </div>
-    </details>
-
     <div class="section">
       <h2 data-t="tryTitle"></h2>
       <p class="fine" data-t="tryHelp"></p>
@@ -258,15 +239,14 @@ const T = {
   en: {
     city: 'Sarajevo', stageTitle: 'The IEC shirt in 3D',
     title: 'IEC Engineering Club Shirt',
-    lede: 'Official black t-shirt design for IEC Engineering Club members in Sarajevo. Drag to turn the 3D shirt and inspect the front and back.',
+    lede: 'Official black t-shirt for IEC Engineering Club members in Sarajevo, including the 10/10 IEC Pass reward edition. Drag to turn the 3D shirt and inspect the front and back.',
     spotsTitle: 'Sponsor', count: n => `Selected: ${n}`, available: 'Available', taken: 'Active',
-    design: 'Shirt', designs: { B: 'White', O: 'Original', G: 'Design 1', V2: 'Design 2', P: 'Gift (10/10)' },
+    design: 'Shirt', designs: { B: 'White', O: 'Original', G: 'Design 1', V2: 'Club Shirt', P: 'Reward (10/10)' },
     front: 'Front', back: 'Back', spin: 'Rotate', drag: 'Drag to turn the shirt.',
     tryTitle: 'Try a logo', tryHelp: 'Choose one or more spots, then upload the logo. It shows only in this browser and is not sent anywhere.',
     tryUpload: 'Upload logo', tryWhite: 'Print in white', tryClear: 'Remove logo', tryError: 'This file could not be opened. Try PNG, JPG, SVG or WebP.',
     present: 'Present', exitPresent: 'Exit', keys: '← → turn · F front · B back · Esc exit',
     fine: 'Sizes are print sizes on an adult L shirt.',
-    fitTitle: 'Fit & Cut Controls', fitChest: 'Chest / torso width', fitShoulder: 'Shoulder width', fitLength: 'Shirt length', fitSleeve: 'Sleeve drop angle', fitDepth: 'Front-back thickness', fitReset: 'Reset', fitCopy: 'Copy link with fit', fitCopied: 'Copied ✓',
     spots: {
       front: ['Front chest, main sponsor', 'The largest spot, in the middle of the chest.'],
       chest: ['Right chest — Alma Ras', 'Official sponsor placement.'],
@@ -278,15 +258,14 @@ const T = {
   tr: {
     city: 'Saraybosna', stageTitle: 'IEC tişörtü 3D',
     title: 'IEC Engineering Club Tişörtü',
-    lede: 'Saraybosna IEC Engineering Club üyeleri için hazırlanan resmi siyah tişört tasarımı. Ön ve arka yüzü incelemek için 3D tişörtü çevirin.',
+    lede: 'Saraybosna IEC Engineering Club üyeleri için hazırlanan resmi siyah tişört ve 10/10 IEC Pass ödül versiyonu. Ön ve arka yüzü incelemek için 3D tişörtü çevirin.',
     spotsTitle: 'Sponsor', count: n => `Seçilen: ${n}`, available: 'Boş', taken: 'Aktif',
-    design: 'Tişört', designs: { B: 'Beyaz', O: 'Orijinal', G: 'Tasarım 1', V2: 'Tasarım 2', P: 'Hediye (10/10)' },
+    design: 'Tişört', designs: { B: 'Beyaz', O: 'Orijinal', G: 'Tasarım 1', V2: 'Kulüp Tişörtü', P: 'Ödül (10/10)' },
     front: 'Ön', back: 'Arka', spin: 'Döndür', drag: 'Tişörtü çevirmek için sürükleyin.',
     tryTitle: 'Logo deneme', tryHelp: 'Bir ya da daha fazla alan seçin, sonra logoyu yükleyin. Logo yalnızca bu tarayıcıda görünür, hiçbir yere gönderilmez.',
     tryUpload: 'Logo yükle', tryWhite: 'Beyaz baskı', tryClear: 'Logoyu kaldır', tryError: 'Bu dosya açılamadı. PNG, JPG, SVG ya da WebP deneyin.',
     present: 'Sunum', exitPresent: 'Çık', keys: '← → çevir · F ön · B arka · Esc çık',
     fine: 'Ölçüler, yetişkin L beden tişörtteki baskı ölçüleridir.',
-    fitTitle: 'Kalıp / Kesim Ayarı', fitChest: 'Göğüs / gövde genişliği', fitShoulder: 'Omuz genişliği', fitLength: 'Tişört boyu', fitSleeve: 'Kol düşüş açısı', fitDepth: 'Ön-arka kalınlık', fitReset: 'Sıfırla', fitCopy: 'Ayarlı linki kopyala', fitCopied: 'Kopyalandı ✓',
     spots: {
       front: ['Ön göğüs, ana sponsor', 'En büyük alan, göğsün ortasında.'],
       chest: ['Sağ göğüs — Alma Ras', 'Resmi sponsor alanı.'],
@@ -298,15 +277,14 @@ const T = {
   bs: {
     city: 'Sarajevo', stageTitle: 'IEC majica u 3D',
     title: 'IEC Engineering Club Majica',
-    lede: 'Službeni dizajn crne majice za članove IEC Engineering Cluba u Sarajevu. Povucite da okrenete 3D majicu i pogledate prednji i zadnji dio.',
+    lede: 'Službena crna majica za članove IEC Engineering Cluba u Sarajevu, uključujući 10/10 IEC Pass nagradno izdanje. Povucite da okrenete 3D majicu i pogledate prednji i zadnji dio.',
     spotsTitle: 'Sponzor', count: n => `Odabrano: ${n}`, available: 'Slobodno', taken: 'Aktivno',
-    design: 'Majica', designs: { B: 'Bijela', O: 'Original', G: 'Dizajn 1', V2: 'Dizajn 2', P: 'Poklon (10/10)' },
+    design: 'Majica', designs: { B: 'Bijela', O: 'Original', G: 'Dizajn 1', V2: 'Klubska majica', P: 'Nagrada (10/10)' },
     front: 'Naprijed', back: 'Leđa', spin: 'Okreći', drag: 'Povucite da okrenete majicu.',
     tryTitle: 'Probajte logo', tryHelp: 'Odaberite jedno ili više mjesta, a zatim učitajte logo. Logo se vidi samo u ovom pregledniku i nigdje se ne šalje.',
     tryUpload: 'Učitaj logo', tryWhite: 'Bijela štampa', tryClear: 'Ukloni logo', tryError: 'Ova datoteka se ne može otvoriti. Probajte PNG, JPG, SVG ili WebP.',
     present: 'Prezentacija', exitPresent: 'Izađi', keys: '← → okreni · F naprijed · B leđa · Esc izlaz',
     fine: 'Mjere su veličine printa na majici veličine L za odrasle.',
-    fitTitle: 'Podešavanje kroja', fitChest: 'Širina prsa / tijela', fitShoulder: 'Širina ramena', fitLength: 'Dužina majice', fitSleeve: 'Nagib rukava', fitDepth: 'Debljina naprijed-nazad', fitReset: 'Resetuj', fitCopy: 'Kopiraj link sa krojem', fitCopied: 'Kopirano ✓',
     spots: {
       front: ['Prsa, glavni sponzor', 'Najveće mjesto, na sredini prsa.'],
       chest: ['Desna strana prsa — Alma Ras', 'Službeno sponzorsko mjesto.'],
@@ -373,13 +351,13 @@ const DESIGNS = {
   B: { front: ['art/B_front_seal.png', 0.6, 3.0, 6.0, 5.9], back: ['art/B_back.png', -5.75, 6.1, 11.5, 9.5], nape: ['art/NAPE_B.png', -1.53, 2.45, 3.06, 1.2], fabric: '#f7f7f5', rib: 0xe9ecf0, inner: 0xd9dee5, sheen: '#ffffff', exposure: 0.86, mock: 'mock/B2.jpg' },
   O: { front: ['print/1_naprijed_grb_9.7x9.7cm.png', 1.7, 4.1, 3.8, 3.8], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
   G: { front: ['art/G_front.png?v=8', -0.2, 5.2, 7.0, 4.44], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], rsleeve: 'art/G_rsleeve.png?v=7', shoulderAccent: true, fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
-  V2: { front: ['art/V2_front.png?v=9', 0.1, 5.1, 6.4, 2.8], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], rsleeve: 'art/V2_rsleeve.png?v=9', lsleeve: 'art/V2_lsleeve.png?v=9', bothShoulders: true, goldCuffs: true, fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
+  V2: { front: ['art/V2_front.png?v=10', 0.1, 5.1, 6.4, 2.8], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], rsleeve: 'art/V2_rsleeve.png?v=9', lsleeve: 'art/V2_lsleeve.png?v=9', bothShoulders: true, goldCuffs: true, fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
 };
-// P: the gift shirt, the black shirt that the 10 members who fill their IEC Pass get, with the round IEC PASS stamp
+// P: the reward shirt, the black shirt that the 10 members who fill their IEC Pass get, with the round IEC PASS stamp
 // beside the IUS print under the collar.
 DESIGNS.P = { ...DESIGNS.V2, stamp: ['art/PASS_G.png', 1.83, 2.2, 1.7, 1.7], mock: 'mock/G_pass.jpg' };
-// Selectable shirt variants (also directly linkable via ?shirt=O, ?shirt=G, ?shirt=V2, ?shirt=P)
-const ORDER = ['O', 'G', 'V2', 'P'];
+// Final production variants: official Club Shirt (V2) and 10/10 IEC Pass Reward Shirt (P)
+const ORDER = ['V2', 'P'];
 
 // ---------- state
 const FIT_DEFAULT = { chest: 78, shoulder: 84, length: 84, sleeve: 18, depth: 68 };
@@ -508,7 +486,7 @@ $('logoClear').addEventListener('click', () => {
 });
 
 // ---------- textures
-const PPI = (Math.min(innerWidth, innerHeight) < 700 ? 60 : 96), TW = Math.round(35 * PPI), TH = Math.round(30 * PPI);
+const PPI = (Math.min(innerWidth, innerHeight) < 700 ? 72 : 96), TW = Math.round(35 * PPI), TH = Math.round(30 * PPI);
 const canvases = { front: document.createElement('canvas'), back: document.createElement('canvas') };
 for (const c of Object.values(canvases)) { c.width = TW; c.height = TH; }
 const images = {}, loading = {};
@@ -759,32 +737,6 @@ function applyFit(G) {
   if (shadowMesh) shadowMesh.position.y = minY - 2.6;
   if (controls) controls.target.y = (minY + maxY) / 2;
 }
-function syncFitUI() {
-  for (const k of Object.keys(FIT_DEFAULT)) {
-    const inp = $('fit-' + k), out = $('out-' + k);
-    if (inp) inp.value = String(fit[k]);
-    if (out) out.textContent = k === 'sleeve' ? `${fit[k]}°` : `${fit[k]}%`;
-  }
-}
-for (const k of Object.keys(FIT_DEFAULT)) {
-  const inp = $('fit-' + k);
-  if (inp) inp.addEventListener('input', () => { fit[k] = Number(inp.value); syncFitUI(); applyFit(garment); });
-}
-$('fitReset').addEventListener('click', () => {
-  Object.assign(fit, FIT_DEFAULT);
-  syncFitUI();
-  applyFit(garment);
-});
-$('fitCopy').addEventListener('click', () => {
-  const u = new URL(location.href);
-  u.searchParams.set('shirt', state.design);
-  for (const k of Object.keys(FIT_DEFAULT)) u.searchParams.set(k, String(fit[k]));
-  const btn = $('fitCopy');
-  navigator.clipboard?.writeText(u.toString()).catch(() => {});
-  btn.textContent = tx().fitCopied;
-  setTimeout(() => { btn.textContent = tx().fitCopy; }, 1600);
-});
-syncFitUI();
 function buildGarment(g) {
   const rawPos = unpack(g.pos, Float32Array);
   const vCount = rawPos.length / 3;
@@ -972,7 +924,7 @@ function init3d() {
 }
 function fitDistance() {
   const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight), t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  return aspect < 0.8 ? Math.max(16.2 / t, 14.8 / (t * aspect)) + 1 : Math.max(16.2 / t, 17.5 / (t * aspect)) + 2; // phones: the sleeves may reach the edges
+  return aspect < 0.85 ? Math.max(15.2 / t, 12.6 / (t * aspect)) + 1 : Math.max(15.8 / t, 17.2 / (t * aspect)) + 2;
 }
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
@@ -980,6 +932,8 @@ function resize() {
   const dist = fitDistance();
   controls.minDistance = dist * 0.45; controls.maxDistance = dist * 1.4;
   const off = camera.position.clone().sub(controls.target); off.setLength(dist); camera.position.copy(controls.target).add(off);
+  controls.update();
+  renderer.render(scene, camera);
 }
 function viewTo(theta) {
   const off = camera.position.clone().sub(controls.target), sph = new THREE.Spherical().setFromVector3(off);
