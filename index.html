@@ -332,11 +332,7 @@ const SLEEVE = 2.95;
 // Sleeve spots sit on the outer side of the sleeve, centred on its top seam: half on the front panel, half on the back.
 const SLEEVE_SEAM = [P.S[0] + (P.C1[0] - P.S[0]) * 0.55, P.S[1] + (P.C1[1] - P.S[1]) * 0.55];
 const SPOTS = [
-  { id: 'front', side: 'front', rect: [-5, 9.0, 10, 3.2], cm: '25 × 8 cm', view: 0 },
   { id: 'chest', side: 'front', rect: [-5.3, 5.2, 3.4, 1.4], cm: '8.5 × 3.5 cm', view: -0.25 },
-  { id: 'lower', side: 'back', rect: [-4.5, 17.0, 9, 2.2], cm: '23 × 5.5 cm', view: Math.PI },
-  { id: 'lsleeve', side: 'front', sleeve: 1, cm: '7.5 × 7.5 cm', view: 1.35 },
-  { id: 'rsleeve', side: 'front', sleeve: -1, cm: '7.5 × 7.5 cm', view: -1.35 },
 ];
 // The two shirts sponsors choose from. B: white, club seal on the left chest, big IEC monogram on the back.
 // G: black, white seal on the left chest, IEC drawn as a 3D technical drawing on the back.
@@ -407,7 +403,10 @@ function renderSpots() {
     label.querySelector('.chip').textContent = taken ? tx().taken : tx().available;
     li.append(input, label); ul.appendChild(li);
   }
+  const hasOpen = SPOTS.some(s => !TAKEN.includes(s.id));
+  $('count').hidden = !hasOpen;
   $('count').textContent = tx().count(state.selected.size);
+  $('logoPick').closest('.section').hidden = !hasOpen;
 }
 function toggle(id, on) {
   if (TAKEN.includes(id)) return;
@@ -449,7 +448,7 @@ $('logoFile').addEventListener('change', () => {
     URL.revokeObjectURL(url);
     const logo = { img: inkCopy(im), white: inkCopy(im, true) };
     let ids = SPOTS.filter(s => state.selected.has(s.id) && !TAKEN.includes(s.id)).map(s => s.id);
-    if (!ids.length) { ids = ['front']; state.selected.add('front'); renderSpots(); } // nothing chosen: the main spot
+    if (!ids.length) { const firstOpen = SPOTS.find(s => !TAKEN.includes(s.id)); if (!firstOpen) return; ids = [firstOpen.id]; state.selected.add(firstOpen.id); renderSpots(); }
     for (const id of ids) tryLogos[id] = logo;
     $('err').hidden = true; $('logoClear').hidden = false;
     paintAll(); focusSpot(SPOTS.find(s => s.id === ids[0]));
@@ -811,7 +810,7 @@ function tick(now) {
   if (!reduceMotion) deform(now / 1000);
   renderer.render(scene, camera);
 }
-function focusSpot(s) { if (!controls) return; viewTo(s.view); pressView(null); }
+function focusSpot(s) { if (!controls || !s) return; viewTo(s.view); pressView(null); }
 function pressView(v) { for (const b of document.querySelectorAll('#views .view[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === v)); }
 for (const b of document.querySelectorAll('#views .view[data-view]')) b.addEventListener('click', () => {
   const v = b.dataset.view;
