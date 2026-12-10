@@ -220,9 +220,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const TAKEN = []; // ids of spots already promised to a sponsor
+const TAKEN = ['chest']; // ids of spots already promised to a sponsor
 // Logos shown on taken spots: [on the white shirt, on the black shirt].
-const SPONSOR_LOGOS = {};
+const SPONSOR_LOGOS = { chest: ['art/sponsor_almaras_dark.png', 'art/sponsor_almaras_light.png'] };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- words (tr, en, bs)
@@ -344,7 +344,7 @@ const SPOTS = [
 // Each print is [image, x, y, width, height] in inches; back prints are placed as seen from behind.
 const DESIGNS = {
   B: { front: ['art/B_front_seal.png', 0.6, 3.0, 6.0, 5.9], back: ['art/B_back.png', -5.75, 6.1, 11.5, 9.5], nape: ['art/NAPE_B.png', -1.53, 2.45, 3.06, 1.2], fabric: '#f7f7f5', rib: 0xe9ecf0, inner: 0xd9dee5, sheen: '#ffffff', exposure: 0.86, mock: 'mock/B2.jpg' },
-  G: { front: ['art/G_front.png', 1.7, 4.1, 3.8, 3.8], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
+  G: { front: null, back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
 };
 // P: the gift shirt, the black shirt that the 10 members who fill their IEC Pass get, with the round IEC PASS stamp
 // beside the IUS print under the collar.
@@ -480,7 +480,7 @@ function loadImage(src) {
 const logoSrc = (k, id) => SPONSOR_LOGOS[id][DESIGNS[k].dark ? 1 : 0];
 function ensureDesign(k) {
   const d = DESIGNS[k];
-  return Promise.all([loadImage(d.front[0]), loadImage(d.back[0]), loadImage(d.nape[0]), ...(d.stamp ? [loadImage(d.stamp[0])] : []),
+  return Promise.all([...(d.front ? [loadImage(d.front[0])] : []), loadImage(d.back[0]), loadImage(d.nape[0]), ...(d.stamp ? [loadImage(d.stamp[0])] : []),
     ...Object.keys(SPONSOR_LOGOS).map(id => loadImage(logoSrc(k, id)))]);
 }
 const mats = { outer: [], inner: [], rib: [] };
@@ -579,8 +579,8 @@ function paint(side) {
   g.fillStyle = d.fabric; g.fillRect(0, 0, TW, TH);
   g.setTransform(PPI, 0, 0, PPI, 17.5 * PPI, 0.5 * PPI);
   g.imageSmoothingQuality = 'high';
-  const [src, x, y, w, h] = d[side];
-  if (images[src]) g.drawImage(images[src], x, y, w, h);
+  if (d[side]) { const [src, x, y, w, h] = d[side];
+  if (images[src]) g.drawImage(images[src], x, y, w, h); }
   if (side === 'back' && images[d.nape[0]]) g.drawImage(images[d.nape[0]], ...d.nape.slice(1));
   if (side === 'back' && d.stamp && images[d.stamp[0]]) g.drawImage(images[d.stamp[0]], ...d.stamp.slice(1));
   stitches(g, side, d);
