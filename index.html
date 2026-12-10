@@ -232,7 +232,7 @@ const T = {
     title: 'IEC Engineering Club Shirt',
     lede: 'Official black t-shirt design for IEC Engineering Club members in Sarajevo. Drag to turn the 3D shirt and inspect the front and back.',
     spotsTitle: 'Sponsor', count: n => `Selected: ${n}`, available: 'Available', taken: 'Active',
-    design: 'Shirt', designs: { B: 'White', G: 'Black', P: 'Gift (10/10)' },
+    design: 'Shirt', designs: { B: 'White', O: 'Original', G: 'Design 1', V2: 'Design 2', P: 'Gift (10/10)' },
     front: 'Front', back: 'Back', spin: 'Rotate', drag: 'Drag to turn the shirt.',
     tryTitle: 'Try a logo', tryHelp: 'Choose one or more spots, then upload the logo. It shows only in this browser and is not sent anywhere.',
     tryUpload: 'Upload logo', tryWhite: 'Print in white', tryClear: 'Remove logo', tryError: 'This file could not be opened. Try PNG, JPG, SVG or WebP.',
@@ -251,7 +251,7 @@ const T = {
     title: 'IEC Engineering Club Tişörtü',
     lede: 'Saraybosna IEC Engineering Club üyeleri için hazırlanan resmi siyah tişört tasarımı. Ön ve arka yüzü incelemek için 3D tişörtü çevirin.',
     spotsTitle: 'Sponsor', count: n => `Seçilen: ${n}`, available: 'Boş', taken: 'Aktif',
-    design: 'Tişört', designs: { B: 'Beyaz', G: 'Siyah', P: 'Hediye (10/10)' },
+    design: 'Tişört', designs: { B: 'Beyaz', O: 'Orijinal', G: 'Tasarım 1', V2: 'Tasarım 2', P: 'Hediye (10/10)' },
     front: 'Ön', back: 'Arka', spin: 'Döndür', drag: 'Tişörtü çevirmek için sürükleyin.',
     tryTitle: 'Logo deneme', tryHelp: 'Bir ya da daha fazla alan seçin, sonra logoyu yükleyin. Logo yalnızca bu tarayıcıda görünür, hiçbir yere gönderilmez.',
     tryUpload: 'Logo yükle', tryWhite: 'Beyaz baskı', tryClear: 'Logoyu kaldır', tryError: 'Bu dosya açılamadı. PNG, JPG, SVG ya da WebP deneyin.',
@@ -270,7 +270,7 @@ const T = {
     title: 'IEC Engineering Club Majica',
     lede: 'Službeni dizajn crne majice za članove IEC Engineering Cluba u Sarajevu. Povucite da okrenete 3D majicu i pogledate prednji i zadnji dio.',
     spotsTitle: 'Sponzor', count: n => `Odabrano: ${n}`, available: 'Slobodno', taken: 'Aktivno',
-    design: 'Majica', designs: { B: 'Bijela', G: 'Crna', P: 'Poklon (10/10)' },
+    design: 'Majica', designs: { B: 'Bijela', O: 'Original', G: 'Dizajn 1', V2: 'Dizajn 2', P: 'Poklon (10/10)' },
     front: 'Naprijed', back: 'Leđa', spin: 'Okreći', drag: 'Povucite da okrenete majicu.',
     tryTitle: 'Probajte logo', tryHelp: 'Odaberite jedno ili više mjesta, a zatim učitajte logo. Logo se vidi samo u ovom pregledniku i nigdje se ne šalje.',
     tryUpload: 'Učitaj logo', tryWhite: 'Bijela štampa', tryClear: 'Ukloni logo', tryError: 'Ova datoteka se ne može otvoriti. Probajte PNG, JPG, SVG ili WebP.',
@@ -340,17 +340,18 @@ const SPOTS = [
 // Each print is [image, x, y, width, height] in inches; back prints are placed as seen from behind.
 const DESIGNS = {
   B: { front: ['art/B_front_seal.png', 0.6, 3.0, 6.0, 5.9], back: ['art/B_back.png', -5.75, 6.1, 11.5, 9.5], nape: ['art/NAPE_B.png', -1.53, 2.45, 3.06, 1.2], fabric: '#f7f7f5', rib: 0xe9ecf0, inner: 0xd9dee5, sheen: '#ffffff', exposure: 0.86, mock: 'mock/B2.jpg' },
+  O: { front: ['print/1_naprijed_grb_9.7x9.7cm.png', 1.7, 4.1, 3.8, 3.8], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
   G: { front: ['art/G_front.png?v=8', -0.2, 5.2, 7.0, 4.44], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], rsleeve: 'art/G_rsleeve.png?v=7', shoulderAccent: true, fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
+  V2: { front: ['art/V2_front.png?v=9', 0.1, 5.1, 6.4, 2.8], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], rsleeve: 'art/V2_rsleeve.png?v=9', lsleeve: 'art/V2_lsleeve.png?v=9', bothShoulders: true, goldCuffs: true, fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
 };
 // P: the gift shirt, the black shirt that the 10 members who fill their IEC Pass get, with the round IEC PASS stamp
 // beside the IUS print under the collar.
-DESIGNS.P = { ...DESIGNS.G, stamp: ['art/PASS_G.png', 1.83, 2.2, 1.7, 1.7], mock: 'mock/G_pass.jpg' };
-// The shirts sponsors are shown. Since 2026-10-26 the club makes only the black shirt and its gift version;
-// B stays defined for reference.
-const ORDER = ['G', 'P'];
+DESIGNS.P = { ...DESIGNS.V2, stamp: ['art/PASS_G.png', 1.83, 2.2, 1.7, 1.7], mock: 'mock/G_pass.jpg' };
+// Selectable shirt variants (also directly linkable via ?shirt=O, ?shirt=G, ?shirt=V2, ?shirt=P)
+const ORDER = ['O', 'G', 'V2', 'P'];
 
 // ---------- state
-const state = { lang: 'en', design: ORDER[0], selected: new Set(), hover: null };
+const state = { lang: 'en', design: 'V2', selected: new Set(), hover: null };
 const askedShirt = (new URLSearchParams(location.search).get('shirt') || '').toUpperCase();
 if (ORDER.includes(askedShirt)) state.design = askedShirt;
 try {
@@ -479,7 +480,7 @@ function loadImage(src) {
 const logoSrc = (k, id) => SPONSOR_LOGOS[id][DESIGNS[k].dark ? 1 : 0];
 function ensureDesign(k) {
   const d = DESIGNS[k];
-  return Promise.all([...(d.front ? [loadImage(d.front[0])] : []), loadImage(d.back[0]), loadImage(d.nape[0]), ...(d.stamp ? [loadImage(d.stamp[0])] : []), ...(d.rsleeve ? [loadImage(d.rsleeve)] : []),
+  return Promise.all([...(d.front ? [loadImage(d.front[0])] : []), loadImage(d.back[0]), loadImage(d.nape[0]), ...(d.stamp ? [loadImage(d.stamp[0])] : []), ...(d.rsleeve ? [loadImage(d.rsleeve)] : []), ...(d.lsleeve ? [loadImage(d.lsleeve)] : []),
     ...Object.keys(SPONSOR_LOGOS).map(id => loadImage(logoSrc(k, id)))]);
 }
 const mats = { outer: [], inner: [], rib: [] };
@@ -587,6 +588,34 @@ function paint(side) {
     const [sw, sh] = spotFrame(g, { sleeve: -1 }, side);
     const dw = 3.25, dh = dw * (im.height / im.width);
     g.drawImage(im, (sw - dw) / 2, (sh - dh) / 2 + 0.55, dw, dh);
+    g.restore();
+  }
+  if (d.lsleeve && images[d.lsleeve]) {
+    const im = images[d.lsleeve];
+    g.save();
+    const [sw, sh] = spotFrame(g, { sleeve: 1 }, side);
+    const dw = 3.35, dh = dw * (im.height / im.width);
+    g.drawImage(im, (sw - dw) / 2, (sh - dh) / 2 + 0.72, dw, dh);
+    g.restore();
+  }
+  if (d.bothShoulders) {
+    g.save();
+    g.strokeStyle = 'rgba(235,239,245,0.68)'; g.lineWidth = 0.065; g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const sg of [1, -1]) {
+      g.beginPath(); g.moveTo(sg * 4.0, 0.35); g.lineTo(sg * 9.5, 2.02); g.lineTo(sg * 11.4, 3.35); g.stroke();
+    }
+    g.restore();
+  }
+  if (d.goldCuffs) {
+    g.save();
+    g.strokeStyle = 'rgba(212,168,56,0.92)'; g.lineWidth = 0.085; g.lineCap = 'round';
+    for (const sg of [1, -1]) {
+      const off = 1.05;
+      g.beginPath();
+      g.moveTo(sg * (P.C1[0] - DIR[0] * off), P.C1[1] - DIR[1] * off);
+      g.lineTo(sg * (P.C2[0] - DIR[0] * off), P.C2[1] - DIR[1] * off);
+      g.stroke();
+    }
     g.restore();
   }
   if (side === 'front' && d.shoulderAccent) {
