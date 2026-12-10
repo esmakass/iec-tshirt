@@ -674,9 +674,9 @@ function buildGarment(g) {
       fCnt[p]++;
     }
   }
-  // Tailor the 3D cloth silhouette into a clean boxy drop-shoulder streetwear cut:
-  // crisp sloped shoulders (no puffy top), straight boxy torso (no waist pinch), shorter hem,
-  // and rigid-rotated wide sleeves draping smoothly downward with zero armpit pinching.
+  // Tailor the 3D cloth silhouette into a sleek, modern regular-fit tee:
+  // narrower naturally sloped shoulders, clean downward-draping sleeves, trim flat-draping torso (no belly bulge),
+  // and balanced modern length (~14% shorter than original longline cut).
   let minY = Infinity, maxY = -Infinity;
   for (let i = 0; i < vCount; i++) {
     const k = 3 * i;
@@ -684,34 +684,32 @@ function buildGarment(g) {
     const c = fCnt[i] || 1, afx = fxSum[i] / c, fy = fySum[i] / c;
     const sx = x >= 0 ? 1 : -1;
     let ax = Math.abs(x);
-    // Sleeve mask strictly limited to upper-outer sleeve (never touches lower torso / hem corners)
-    const wSleeve = smoothstep(9.2, 12.0, afx) * (1 - smoothstep(10.0, 13.8, fy));
-    // 1. Clean linear shoulder slope starting seamlessly from collar edge (no collar-side bump)
-    const shTop = smoothstep(6.0, 13.5, y);
-    const shLin = smoothstep(2.6, 10.5, ax);
-    y -= 0.72 * shLin * shTop;
-    ax *= 1 - 0.05 * smoothstep(4.2, 9.8, ax) * shTop;
-    // 2. Straight-sided boxy torso (gentle uniform flare toward hem so sides drop straight)
-    const wHem = smoothstep(6.5, 28.5, fy) * (1 - wSleeve);
-    ax *= 1 + 0.10 * wHem;
-    z *= 1 + 0.04 * wHem;
-    // 3. Clean rigid-like downward sleeve rotation around shoulder-armhole pivot (preserves wide cuff!)
+    // Sleeve mask strictly limited to upper-outer sleeve
+    const wSleeve = smoothstep(9.0, 11.8, afx) * (1 - smoothstep(10.0, 13.8, fy));
+    // 1. Sleeker shoulders: trim excess shoulder width & add a gentle natural slope from collar
+    const shTop = smoothstep(5.0, 13.5, y);
+    const shLin = smoothstep(2.8, 10.5, ax);
+    y -= 0.85 * shLin * shTop;
+    ax *= 1 - 0.10 * smoothstep(3.8, 10.2, ax) * shTop;
+    // 2. Trim, crisp torso: keep width sleek (just straighten the bottom taper slightly) and flatten barrel belly in Z
+    const wTorso = 1 - wSleeve;
+    ax *= 1 - 0.05 * wTorso + 0.05 * smoothstep(10.0, 28.5, fy) * wTorso;
+    z *= 0.80; // sleeker front-to-back drape instead of plump barrel shape
+    // 3. Clean downward-draping sleeves pulled closer to the body (no airplane wings, no pinching)
     if (wSleeve > 0) {
-      const hx = 8.0, hy = 8.4;
+      const hx = 7.4, hy = 8.4;
       const dx = ax - hx, dy = y - hy;
-      const ang = 0.33 * wSleeve; // ~19 deg relaxed downward drape
+      const ang = 0.34 * wSleeve; // ~19.5 deg natural downward hang
       const cs = Math.cos(ang), sn = Math.sin(ang);
       const rx = dx * cs + dy * sn;
       const ry = -dx * sn + dy * cs;
-      // Gently bring sleeve span in (~7%) while keeping relaxed cuff fullness
-      ax = hx + rx * (1 - 0.08 * wSleeve);
-      y = hy + ry * (1 + 0.04 * wSleeve);
-      z *= 1 + 0.08 * wSleeve;
+      ax = hx + rx * (1 - 0.14 * wSleeve);
+      y = hy + ry * (1 + 0.03 * wSleeve);
     }
-    // 4. Shorter modern streetwear length (applied smoothly below upper chest so collar & logo stay crisp)
+    // 4. Balanced modern length (~14% shorter than original, never stubby)
     if (y < 14.0) {
       const dy = 14.0 - y;
-      y = 14.0 - dy * (0.94 - 0.17 * smoothstep(3.5, 25.0, dy));
+      y = 14.0 - dy * (0.95 - 0.11 * smoothstep(4.0, 26.0, dy));
     }
     base[k] = sx * ax; base[k + 1] = y; base[k + 2] = z;
     if (y < minY) minY = y;
@@ -885,7 +883,7 @@ function init3d() {
 }
 function fitDistance() {
   const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight), t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  return aspect < 0.8 ? Math.max(14.5 / t, 14.5 / (t * aspect)) + 1 : Math.max(14.5 / t, 16.5 / (t * aspect)) + 2; // phones: the sleeves may reach the edges
+  return aspect < 0.8 ? Math.max(16.6 / t, 15.2 / (t * aspect)) + 1 : Math.max(16.6 / t, 18.2 / (t * aspect)) + 2; // phones: the sleeves may reach the edges
 }
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
