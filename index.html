@@ -674,9 +674,9 @@ function buildGarment(g) {
       fCnt[p]++;
     }
   }
-  // Tailor the 3D cloth silhouette into a sleek, modern regular-fit tee:
-  // narrower naturally sloped shoulders, clean downward-draping sleeves, trim flat-draping torso (no belly bulge),
-  // and balanced modern length (~14% shorter than original longline cut).
+  // Tailor the 3D cloth silhouette into a crisp, slim athletic-regular M/L tee:
+  // proper collar-to-chest ratio, narrower naturally sloped shoulders, slim flat-draping torso (zero belly bulge),
+  // clean downward-draping sleeves, and balanced modern length (~16% shorter than original longline cut).
   let minY = Infinity, maxY = -Infinity;
   for (let i = 0; i < vCount; i++) {
     const k = 3 * i;
@@ -684,32 +684,33 @@ function buildGarment(g) {
     const c = fCnt[i] || 1, afx = fxSum[i] / c, fy = fySum[i] / c;
     const sx = x >= 0 ? 1 : -1;
     let ax = Math.abs(x);
-    // Sleeve mask strictly limited to upper-outer sleeve
     const wSleeve = smoothstep(9.0, 11.8, afx) * (1 - smoothstep(10.0, 13.8, fy));
-    // 1. Sleeker shoulders: trim excess shoulder width & add a gentle natural slope from collar
+    // 1. Keep natural collar width while slimming entire body + shoulders cleanly outside the neck
+    const wOutsideNeck = smoothstep(3.1, 5.8, ax);
+    ax *= 1.0 - 0.16 * wOutsideNeck; // 1.00 at collar -> 0.84 across chest, waist, shoulders
+    // Gently keep hem clean and straight-athletic (not pinched tight, not wide)
+    ax *= 1.0 + 0.05 * smoothstep(14.0, 28.5, fy) * (1 - wSleeve);
+    // 2. Clean natural shoulder slope + slight top-shoulder trim (eliminates wide boxy shoulder pads)
     const shTop = smoothstep(5.0, 13.5, y);
-    const shLin = smoothstep(2.8, 10.5, ax);
-    y -= 0.85 * shLin * shTop;
-    ax *= 1 - 0.10 * smoothstep(3.8, 10.2, ax) * shTop;
-    // 2. Trim, crisp torso: keep width sleek (just straighten the bottom taper slightly) and flatten barrel belly in Z
-    const wTorso = 1 - wSleeve;
-    ax *= 1 - 0.05 * wTorso + 0.05 * smoothstep(10.0, 28.5, fy) * wTorso;
-    z *= 0.80; // sleeker front-to-back drape instead of plump barrel shape
-    // 3. Clean downward-draping sleeves pulled closer to the body (no airplane wings, no pinching)
+    y -= 0.72 * smoothstep(2.8, 9.5, ax) * shTop;
+    ax *= 1.0 - 0.04 * smoothstep(4.5, 9.0, ax) * shTop;
+    // 3. Sleek flat-pressed cotton drape in Z (removes bloated barrel-belly volume)
+    z *= 0.70;
+    // 4. Clean downward-draping sleeves matching the slimmer shoulders
     if (wSleeve > 0) {
-      const hx = 7.4, hy = 8.4;
+      const hx = 6.5, hy = 8.4;
       const dx = ax - hx, dy = y - hy;
-      const ang = 0.34 * wSleeve; // ~19.5 deg natural downward hang
+      const ang = 0.30 * wSleeve; // ~17 deg natural downward hang
       const cs = Math.cos(ang), sn = Math.sin(ang);
       const rx = dx * cs + dy * sn;
       const ry = -dx * sn + dy * cs;
-      ax = hx + rx * (1 - 0.14 * wSleeve);
-      y = hy + ry * (1 + 0.03 * wSleeve);
+      ax = hx + rx * (1 - 0.08 * wSleeve);
+      y = hy + ry * (1 + 0.04 * wSleeve);
     }
-    // 4. Balanced modern length (~14% shorter than original, never stubby)
+    // 5. Balanced modern streetwear length (~16% shorter than original)
     if (y < 14.0) {
       const dy = 14.0 - y;
-      y = 14.0 - dy * (0.95 - 0.11 * smoothstep(4.0, 26.0, dy));
+      y = 14.0 - dy * (0.94 - 0.13 * smoothstep(4.0, 26.0, dy));
     }
     base[k] = sx * ax; base[k + 1] = y; base[k + 2] = z;
     if (y < minY) minY = y;
@@ -883,7 +884,7 @@ function init3d() {
 }
 function fitDistance() {
   const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight), t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  return aspect < 0.8 ? Math.max(16.6 / t, 15.2 / (t * aspect)) + 1 : Math.max(16.6 / t, 18.2 / (t * aspect)) + 2; // phones: the sleeves may reach the edges
+  return aspect < 0.8 ? Math.max(16.2 / t, 14.8 / (t * aspect)) + 1 : Math.max(16.2 / t, 17.5 / (t * aspect)) + 2; // phones: the sleeves may reach the edges
 }
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
