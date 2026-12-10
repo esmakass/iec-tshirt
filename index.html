@@ -134,6 +134,19 @@ button, input, textarea { font: inherit; color: inherit; }
 .fine { margin: 0; font-size: 12px; color: var(--muted); }
 .fine a { color: var(--accent); }
 
+.fit-box { border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; background: transparent; }
+.fit-box summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font: 600 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.fit-box summary::-webkit-details-marker { display: none; }
+.fit-box summary::after { content: "▾"; font-size: 13px; transition: transform .15s; }
+.fit-box:not([open]) summary::after { transform: rotate(-90deg); }
+.fit-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.fit-row { display: flex; flex-direction: column; gap: 3px; }
+.fit-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; }
+.fit-head span { font-weight: 500; }
+.fit-head output { font: 600 11.5px/1 var(--mono); color: var(--accent); font-variant-numeric: tabular-nums; }
+.fit-row input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; height: 18px; }
+.fit-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
 @media (max-width: 860px) {
   .app { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
   .stage { height: 72svh; min-height: 420px; }
@@ -196,6 +209,21 @@ body.presenting .stage { height: 100vh; height: 100svh; min-height: 0; border-ra
       <ul class="spots" id="spots"></ul>
     </div>
 
+    <details class="fit-box" id="fitBox" open>
+      <summary data-t="fitTitle"></summary>
+      <div class="fit-list" id="fitControls">
+        <label class="fit-row"><div class="fit-head"><span data-t="fitChest"></span><output id="out-chest"></output></div><input id="fit-chest" type="range" min="65" max="105" step="1"></label>
+        <label class="fit-row"><div class="fit-head"><span data-t="fitShoulder"></span><output id="out-shoulder"></output></div><input id="fit-shoulder" type="range" min="70" max="105" step="1"></label>
+        <label class="fit-row"><div class="fit-head"><span data-t="fitLength"></span><output id="out-length"></output></div><input id="fit-length" type="range" min="70" max="105" step="1"></label>
+        <label class="fit-row"><div class="fit-head"><span data-t="fitSleeve"></span><output id="out-sleeve"></output></div><input id="fit-sleeve" type="range" min="0" max="35" step="1"></label>
+        <label class="fit-row"><div class="fit-head"><span data-t="fitDepth"></span><output id="out-depth"></output></div><input id="fit-depth" type="range" min="50" max="100" step="1"></label>
+      </div>
+      <div class="fit-actions">
+        <button class="btn small ghost" type="button" id="fitReset" data-t="fitReset"></button>
+        <button class="btn small" type="button" id="fitCopy" data-t="fitCopy"></button>
+      </div>
+    </details>
+
     <div class="section">
       <h2 data-t="tryTitle"></h2>
       <p class="fine" data-t="tryHelp"></p>
@@ -238,6 +266,7 @@ const T = {
     tryUpload: 'Upload logo', tryWhite: 'Print in white', tryClear: 'Remove logo', tryError: 'This file could not be opened. Try PNG, JPG, SVG or WebP.',
     present: 'Present', exitPresent: 'Exit', keys: '← → turn · F front · B back · Esc exit',
     fine: 'Sizes are print sizes on an adult L shirt.',
+    fitTitle: 'Fit & Cut Controls', fitChest: 'Chest / torso width', fitShoulder: 'Shoulder width', fitLength: 'Shirt length', fitSleeve: 'Sleeve drop angle', fitDepth: 'Front-back thickness', fitReset: 'Reset', fitCopy: 'Copy link with fit', fitCopied: 'Copied ✓',
     spots: {
       front: ['Front chest, main sponsor', 'The largest spot, in the middle of the chest.'],
       chest: ['Right chest — Alma Ras', 'Official sponsor placement.'],
@@ -257,6 +286,7 @@ const T = {
     tryUpload: 'Logo yükle', tryWhite: 'Beyaz baskı', tryClear: 'Logoyu kaldır', tryError: 'Bu dosya açılamadı. PNG, JPG, SVG ya da WebP deneyin.',
     present: 'Sunum', exitPresent: 'Çık', keys: '← → çevir · F ön · B arka · Esc çık',
     fine: 'Ölçüler, yetişkin L beden tişörtteki baskı ölçüleridir.',
+    fitTitle: 'Kalıp / Kesim Ayarı', fitChest: 'Göğüs / gövde genişliği', fitShoulder: 'Omuz genişliği', fitLength: 'Tişört boyu', fitSleeve: 'Kol düşüş açısı', fitDepth: 'Ön-arka kalınlık', fitReset: 'Sıfırla', fitCopy: 'Ayarlı linki kopyala', fitCopied: 'Kopyalandı ✓',
     spots: {
       front: ['Ön göğüs, ana sponsor', 'En büyük alan, göğsün ortasında.'],
       chest: ['Sağ göğüs — Alma Ras', 'Resmi sponsor alanı.'],
@@ -276,6 +306,7 @@ const T = {
     tryUpload: 'Učitaj logo', tryWhite: 'Bijela štampa', tryClear: 'Ukloni logo', tryError: 'Ova datoteka se ne može otvoriti. Probajte PNG, JPG, SVG ili WebP.',
     present: 'Prezentacija', exitPresent: 'Izađi', keys: '← → okreni · F naprijed · B leđa · Esc izlaz',
     fine: 'Mjere su veličine printa na majici veličine L za odrasle.',
+    fitTitle: 'Podešavanje kroja', fitChest: 'Širina prsa / tijela', fitShoulder: 'Širina ramena', fitLength: 'Dužina majice', fitSleeve: 'Nagib rukava', fitDepth: 'Debljina naprijed-nazad', fitReset: 'Resetuj', fitCopy: 'Kopiraj link sa krojem', fitCopied: 'Kopirano ✓',
     spots: {
       front: ['Prsa, glavni sponzor', 'Najveće mjesto, na sredini prsa.'],
       chest: ['Desna strana prsa — Alma Ras', 'Službeno sponzorsko mjesto.'],
@@ -351,8 +382,16 @@ DESIGNS.P = { ...DESIGNS.V2, stamp: ['art/PASS_G.png', 1.83, 2.2, 1.7, 1.7], moc
 const ORDER = ['O', 'G', 'V2', 'P'];
 
 // ---------- state
+const FIT_DEFAULT = { chest: 78, shoulder: 84, length: 84, sleeve: 18, depth: 68 };
+const FIT_LIMITS = { chest: [65, 105], shoulder: [70, 105], length: [70, 105], sleeve: [0, 35], depth: [50, 100] };
+const qs = new URLSearchParams(location.search);
+const fit = { ...FIT_DEFAULT };
+for (const k of Object.keys(FIT_DEFAULT)) {
+  const v = parseFloat(qs.get(k));
+  if (Number.isFinite(v)) fit[k] = Math.max(FIT_LIMITS[k][0], Math.min(FIT_LIMITS[k][1], Math.round(v)));
+}
 const state = { lang: 'en', design: 'V2', selected: new Set(), hover: null };
-const askedShirt = (new URLSearchParams(location.search).get('shirt') || '').toUpperCase();
+const askedShirt = (qs.get('shirt') || '').toUpperCase();
 if (ORDER.includes(askedShirt)) state.design = askedShirt;
 try {
   const saved = localStorage.getItem('iec-sponsor-lang');
@@ -643,7 +682,7 @@ function paintAll() { paint('front'); paint('back'); }
 // were sewn together and settled by gravity on an invisible mannequin. Every vertex keeps its flat-pattern
 // coordinates, so the texture coordinates are the pattern and every print keeps its real size on the fabric.
 const canvas = $('gl');
-let renderer, scene, camera, controls, anim = null, garment = null, garmentData = null;
+let renderer, scene, camera, controls, anim = null, garment = null, garmentData = null, collarMesh = null, shadowMesh = null;
 const meshes = [];
 function loadJSON(url) {
   return new Promise((res, rej) => {
@@ -659,9 +698,96 @@ function smoothstep(e0, e1, x) {
   const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
   return t * t * (3 - 2 * t);
 }
+function applyFit(G) {
+  if (!G) return;
+  const raw = G.rawPos, base = G.base, fxAvg = G.fxAvg, fyAvg = G.fyAvg;
+  const vCount = raw.length / 3;
+  const chestK = fit.chest / 100, shK = fit.shoulder / 100, lenK = fit.length / 100, depthK = fit.depth / 100;
+  const sleeveRad = fit.sleeve * Math.PI / 180;
+  let minY = Infinity, maxY = -Infinity;
+  for (let i = 0; i < vCount; i++) {
+    const k = 3 * i;
+    let x = raw[k], y = raw[k + 1], z = raw[k + 2];
+    const afx = fxAvg[i], fy = fyAvg[i];
+    const sx = x >= 0 ? 1 : -1;
+    let ax = Math.abs(x);
+    const wSleeve = smoothstep(9.0, 11.8, afx) * (1 - smoothstep(10.0, 13.8, fy));
+    const wTorso = 1 - wSleeve;
+    const shTop = smoothstep(5.0, 13.5, y);
+    // 1. Keep collar width natural while smoothly scaling shoulders (shK) and chest/torso (chestK)
+    const wOutsideNeck = smoothstep(3.1, 5.8, ax);
+    const targetXScale = shK * shTop + chestK * (1 - shTop);
+    ax *= 1.0 + (targetXScale - 1.0) * wOutsideNeck;
+    // Gently keep hem clean and straight-athletic
+    ax *= 1.0 + 0.04 * smoothstep(15.0, 28.5, fy) * wTorso;
+    // 2. Gentle natural shoulder slope
+    y -= 0.72 * smoothstep(2.8, 9.5, ax) * shTop;
+    // 3. Front-back drape depth
+    z *= depthK;
+    // 4. Downward-draping sleeves pivoted cleanly at the scaled shoulder-armhole hinge
+    if (wSleeve > 0 && sleeveRad > 0) {
+      const hx = 7.7 * shK, hy = 8.4;
+      const dx = ax - hx, dy = y - hy;
+      const ang = sleeveRad * wSleeve;
+      const cs = Math.cos(ang), sn = Math.sin(ang);
+      const rx = dx * cs + dy * sn;
+      const ry = -dx * sn + dy * cs;
+      ax = hx + rx * (1 - 0.06 * wSleeve);
+      y = hy + ry * (1 + 0.03 * wSleeve);
+    }
+    // 5. Shirt length (smoothly compresses/extends below upper chest so chest prints stay crisp)
+    if (y < 14.0) {
+      const dy = 14.0 - y;
+      const blend = smoothstep(3.5, 25.0, dy);
+      y = 14.0 - dy * (1.0 - (1.0 - lenK) * (0.35 + 0.65 * blend));
+    }
+    base[k] = sx * ax; base[k + 1] = y; base[k + 2] = z;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  G.minY = minY; G.maxY = maxY;
+  G.cur.set(base);
+  updateGarment(G);
+  if (collarMesh) {
+    const pts = [];
+    for (const i of G.neck) pts.push(new THREE.Vector3(base[3 * i], base[3 * i + 1], base[3 * i + 2]));
+    const curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
+    const oldGeo = collarMesh.geometry;
+    collarMesh.geometry = new THREE.TubeGeometry(curve, 160, 0.24, 12, true);
+    oldGeo.dispose();
+  }
+  if (shadowMesh) shadowMesh.position.y = minY - 2.6;
+  if (controls) controls.target.y = (minY + maxY) / 2;
+}
+function syncFitUI() {
+  for (const k of Object.keys(FIT_DEFAULT)) {
+    const inp = $('fit-' + k), out = $('out-' + k);
+    if (inp) inp.value = String(fit[k]);
+    if (out) out.textContent = k === 'sleeve' ? `${fit[k]}°` : `${fit[k]}%`;
+  }
+}
+for (const k of Object.keys(FIT_DEFAULT)) {
+  const inp = $('fit-' + k);
+  if (inp) inp.addEventListener('input', () => { fit[k] = Number(inp.value); syncFitUI(); applyFit(garment); });
+}
+$('fitReset').addEventListener('click', () => {
+  Object.assign(fit, FIT_DEFAULT);
+  syncFitUI();
+  applyFit(garment);
+});
+$('fitCopy').addEventListener('click', () => {
+  const u = new URL(location.href);
+  u.searchParams.set('shirt', state.design);
+  for (const k of Object.keys(FIT_DEFAULT)) u.searchParams.set(k, String(fit[k]));
+  const btn = $('fitCopy');
+  navigator.clipboard?.writeText(u.toString()).catch(() => {});
+  btn.textContent = tx().fitCopied;
+  setTimeout(() => { btn.textContent = tx().fitCopy; }, 1600);
+});
+syncFitUI();
 function buildGarment(g) {
-  const base = unpack(g.pos, Float32Array);
-  const vCount = base.length / 3;
+  const rawPos = unpack(g.pos, Float32Array);
+  const vCount = rawPos.length / 3;
   const fxSum = new Float32Array(vCount), fySum = new Float32Array(vCount), fCnt = new Uint8Array(vCount);
   const panelRaw = {};
   for (const side of ['front', 'back']) {
@@ -674,49 +800,10 @@ function buildGarment(g) {
       fCnt[p]++;
     }
   }
-  // Tailor the 3D cloth silhouette into a crisp, slim athletic-regular M/L tee:
-  // proper collar-to-chest ratio, narrower naturally sloped shoulders, slim flat-draping torso (zero belly bulge),
-  // clean downward-draping sleeves, and balanced modern length (~16% shorter than original longline cut).
-  let minY = Infinity, maxY = -Infinity;
-  for (let i = 0; i < vCount; i++) {
-    const k = 3 * i;
-    let x = base[k], y = base[k + 1], z = base[k + 2];
-    const c = fCnt[i] || 1, afx = fxSum[i] / c, fy = fySum[i] / c;
-    const sx = x >= 0 ? 1 : -1;
-    let ax = Math.abs(x);
-    const wSleeve = smoothstep(9.0, 11.8, afx) * (1 - smoothstep(10.0, 13.8, fy));
-    // 1. Keep natural collar width while slimming entire body + shoulders cleanly outside the neck
-    const wOutsideNeck = smoothstep(3.1, 5.8, ax);
-    ax *= 1.0 - 0.16 * wOutsideNeck; // 1.00 at collar -> 0.84 across chest, waist, shoulders
-    // Gently keep hem clean and straight-athletic (not pinched tight, not wide)
-    ax *= 1.0 + 0.05 * smoothstep(14.0, 28.5, fy) * (1 - wSleeve);
-    // 2. Clean natural shoulder slope + slight top-shoulder trim (eliminates wide boxy shoulder pads)
-    const shTop = smoothstep(5.0, 13.5, y);
-    y -= 0.72 * smoothstep(2.8, 9.5, ax) * shTop;
-    ax *= 1.0 - 0.04 * smoothstep(4.5, 9.0, ax) * shTop;
-    // 3. Sleek flat-pressed cotton drape in Z (removes bloated barrel-belly volume)
-    z *= 0.70;
-    // 4. Clean downward-draping sleeves matching the slimmer shoulders
-    if (wSleeve > 0) {
-      const hx = 6.5, hy = 8.4;
-      const dx = ax - hx, dy = y - hy;
-      const ang = 0.30 * wSleeve; // ~17 deg natural downward hang
-      const cs = Math.cos(ang), sn = Math.sin(ang);
-      const rx = dx * cs + dy * sn;
-      const ry = -dx * sn + dy * cs;
-      ax = hx + rx * (1 - 0.08 * wSleeve);
-      y = hy + ry * (1 + 0.04 * wSleeve);
-    }
-    // 5. Balanced modern streetwear length (~16% shorter than original)
-    if (y < 14.0) {
-      const dy = 14.0 - y;
-      y = 14.0 - dy * (0.94 - 0.13 * smoothstep(4.0, 26.0, dy));
-    }
-    base[k] = sx * ax; base[k + 1] = y; base[k + 2] = z;
-    if (y < minY) minY = y;
-    if (y > maxY) maxY = y;
-  }
-  const G = { base, cur: Float32Array.from(base), normal: new Float32Array(base.length), sway: unpack(g.sway, Uint8Array), neck: unpack(g.neck, Uint16Array), panels: [], minY, maxY };
+  const fxAvg = new Float32Array(vCount), fyAvg = new Float32Array(vCount);
+  for (let i = 0; i < vCount; i++) { const c = fCnt[i] || 1; fxAvg[i] = fxSum[i] / c; fyAvg[i] = fySum[i] / c; }
+  const base = Float32Array.from(rawPos);
+  const G = { rawPos, fxAvg, fyAvg, base, cur: Float32Array.from(base), normal: new Float32Array(base.length), sway: unpack(g.sway, Uint8Array), neck: unpack(g.neck, Uint16Array), panels: [], minY: -10, maxY: 14 };
   const ao = unpack(g.ao, Uint8Array), all = [];
   for (const side of ['front', 'back']) {
     const { pid, flat, tri } = panelRaw[side];
@@ -745,8 +832,8 @@ function buildGarment(g) {
     for (let t = 0; t < tri.length; t++) all.push(pid[tri[t]]);
   }
   G.tris = Uint32Array.from(all);
-  updateGarment(G);
-  for (const p of G.panels) { p.geo.computeBoundingSphere(); p.geo.boundingSphere.radius += 2; }
+  applyFit(G);
+  for (const p of G.panels) { p.geo.computeBoundingSphere(); p.geo.boundingSphere.radius += 6; }
   return G;
 }
 // Normals are summed over both panels, so the sewn seams shade smoothly; then each panel copies its vertices.
@@ -852,14 +939,15 @@ function init3d() {
     meshes.push(m); scene.add(m);
     const mi = new THREE.Mesh(p.geo, inner); mi.receiveShadow = true; scene.add(mi);
   }
-  scene.add(collar(knit));
+  collarMesh = collar(knit);
+  scene.add(collarMesh);
   // soft contact shadow under the hem
   const sc = document.createElement('canvas'); sc.width = sc.height = 128;
   const sg = sc.getContext('2d'), grd = sg.createRadialGradient(64, 64, 4, 64, 64, 64);
   grd.addColorStop(0, 'rgba(20,18,15,0.34)'); grd.addColorStop(1, 'rgba(20,18,15,0)');
   sg.fillStyle = grd; sg.fillRect(0, 0, 128, 128);
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(34, 12), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = garment.minY - 2.6; scene.add(shadow);
+  shadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(34, 12), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadowMesh.rotation.x = -Math.PI / 2; shadowMesh.position.y = garment.minY - 2.6; scene.add(shadowMesh);
 
   const midY = (garment.minY + garment.maxY) / 2;
   controls = new OrbitControls(camera, canvas);
