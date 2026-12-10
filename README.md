@@ -2,7 +2,7 @@
 
 IEC Engineering Club (Saraybosna) kulüp tişörtünün 3D sponsor sayfası.
 
-**Sayfa:** https://hasankaan28.github.io/iec-tshirt/
+**Sayfa:** https://esmakass.github.io/iec-tshirt/
 
 Bu sayfa kulübün kendi kullanımı ve sponsorlara sunum içindir. Tişört döndürülür, sponsor alanları seçilir ve sponsorun logosu bu alanlara yüklenip 3D tişörtte gösterilir. Logo yalnızca tarayıcıda kalır, hiçbir yere gönderilmez. "Sunum" düğmesi tişörtü tam ekrana alır; klavyede ← → tişörtü çevirir, F önü, B arkayı gösterir, P sunumu açıp kapatır, Esc çıkar. Sayfa arama motorlarına kapalıdır (noindex).
 
@@ -30,10 +30,8 @@ Sayfada iki seçenek var: siyah tişört ve hediye tişörtü (10/10). Hediye ti
 
 Sırtın üstünde, yakanın altında sponsor yoktur. Orada her tişörtte IUS arması ve IUS yazısı vardır: beyaz tişörtte yazı turuncu, siyah tişörtte beyazdır. Ödül olarak verilen 10 tişörtte bunun yanında küçük, yuvarlak bir IEC PASS damgası da vardır.
 
-Sağ göğüs Alma Ras'ındır: sayfada orada Alma Ras logosu görünür ve alan "Dolu" olarak gösterilir.
-
 İki tişörtte de alanlar aynıdır. Satılan bir alanı sayfada "Dolu" göstermek için `index.html` içindeki `TAKEN` listesine alanın kimliğini ekleyin (`front`, `chest`, `lower`, `lsleeve`, `rsleeve`). Sponsorun logosunun tişörtte görünmesi için `SPONSOR_LOGOS` listesine o alan için iki logo dosyası ekleyin: beyaz tişörte koyu, siyah tişörte açık renkli, şeffaf arka planlı PNG (`art/` klasöründe).
 
 ## English
 
-A 3D page for presenting the IEC Engineering Club shirt (Sarajevo) to sponsors, and for the club's own planning. Turn the black shirt or its gift version for members who fill their IEC Pass, choose sponsor spots and upload a sponsor's logo to see it on the shirt; the logo stays in the browser. Present mode fills the screen (keys: arrows turn, F front, B back, P present, Esc exit). The right chest spot is taken by Alma Ras. The page is in Turkish, English and Bosnian and is not indexed by search engines.
+A 3D page for presenting the IEC Engineering Club shirt (Sarajevo) to sponsors, and for the club's own planning. Turn the black shirt or its gift version for members who fill their IEC Pass, choose sponsor spots and upload a sponsor's logo to see it on the shirt; the logo stays in the browser. Present mode fills the screen (keys: arrows turn, F front, B back, P present, Esc exit). The page is in Turkish, English and Bosnian and is not indexed by search engines.
