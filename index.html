@@ -199,24 +199,6 @@ body.presenting .stage { height: 100vh; height: 100svh; min-height: 0; border-ra
   <aside class="panel">
     <h1 data-t="title"></h1>
     <p class="lede" data-t="lede"></p>
-
-    <div class="section">
-      <div class="section-head"><h2 data-t="spotsTitle"></h2><span class="count" id="count" aria-live="polite"></span></div>
-      <ul class="spots" id="spots"></ul>
-    </div>
-
-    <div class="section">
-      <h2 data-t="tryTitle"></h2>
-      <p class="fine" data-t="tryHelp"></p>
-      <div class="row">
-        <button class="btn small" type="button" id="logoPick" data-t="tryUpload"></button>
-        <button class="btn small ghost" type="button" id="logoWhite" aria-pressed="false" data-t="tryWhite"></button>
-        <button class="btn small ghost" type="button" id="logoClear" data-t="tryClear" hidden></button>
-      </div>
-      <input id="logoFile" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
-      <p class="err" id="err" role="alert" hidden></p>
-    </div>
-
     <p class="fine"><span data-t="fine"></span> <a href="https://iuseng.club" target="_blank" rel="noopener">iuseng.club</a></p>
   </aside>
 </div>
@@ -238,8 +220,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T = {
   en: {
     city: 'Sarajevo', stageTitle: 'The IEC shirt in 3D',
-    title: 'IEC Engineering Club Shirt',
-    lede: 'Official black t-shirt for IEC Engineering Club members in Sarajevo, including the 10/10 IEC Pass reward edition. Drag to turn the 3D shirt and inspect the front and back.',
+    title: 'IEC Engineering Club — Reward Shirt (10/10)',
+    lede: 'Official black t-shirt for IEC Engineering Club members in Sarajevo, featuring the 10/10 IEC Pass reward stamp under the collar. Drag to turn the 3D shirt and inspect the front and back.',
     spotsTitle: 'Sponsor', count: n => `Selected: ${n}`, available: 'Available', taken: 'Active',
     design: 'Shirt', designs: { B: 'White', O: 'Original', G: 'Design 1', V2: 'Club Shirt', P: 'Reward (10/10)' },
     front: 'Front', back: 'Back', spin: 'Rotate', drag: 'Drag to turn the shirt.',
@@ -257,8 +239,8 @@ const T = {
   },
   tr: {
     city: 'Saraybosna', stageTitle: 'IEC tişörtü 3D',
-    title: 'IEC Engineering Club Tişörtü',
-    lede: 'Saraybosna IEC Engineering Club üyeleri için hazırlanan resmi siyah tişört ve 10/10 IEC Pass ödül versiyonu. Ön ve arka yüzü incelemek için 3D tişörtü çevirin.',
+    title: 'IEC Engineering Club — Ödül Tişörtü (10/10)',
+    lede: 'Saraybosna IEC Engineering Club üyeleri için hazırlanan, yaka altında 10/10 IEC Pass ödül damgalı resmi siyah tişört. Ön ve arka yüzü incelemek için 3D tişörtü çevirin.',
     spotsTitle: 'Sponsor', count: n => `Seçilen: ${n}`, available: 'Boş', taken: 'Aktif',
     design: 'Tişört', designs: { B: 'Beyaz', O: 'Orijinal', G: 'Tasarım 1', V2: 'Kulüp Tişörtü', P: 'Ödül (10/10)' },
     front: 'Ön', back: 'Arka', spin: 'Döndür', drag: 'Tişörtü çevirmek için sürükleyin.',
@@ -276,8 +258,8 @@ const T = {
   },
   bs: {
     city: 'Sarajevo', stageTitle: 'IEC majica u 3D',
-    title: 'IEC Engineering Club Majica',
-    lede: 'Službena crna majica za članove IEC Engineering Cluba u Sarajevu, uključujući 10/10 IEC Pass nagradno izdanje. Povucite da okrenete 3D majicu i pogledate prednji i zadnji dio.',
+    title: 'IEC Engineering Club — Nagradna Majica (10/10)',
+    lede: 'Službena crna majica za članove IEC Engineering Cluba u Sarajevu sa 10/10 IEC Pass nagradnim pečatom ispod kragne. Povucite da okrenete 3D majicu i pogledate prednji i zadnji dio.',
     spotsTitle: 'Sponzor', count: n => `Odabrano: ${n}`, available: 'Slobodno', taken: 'Aktivno',
     design: 'Majica', designs: { B: 'Bijela', O: 'Original', G: 'Dizajn 1', V2: 'Klubska majica', P: 'Nagrada (10/10)' },
     front: 'Naprijed', back: 'Leđa', spin: 'Okreći', drag: 'Povucite da okrenete majicu.',
@@ -356,8 +338,8 @@ const DESIGNS = {
 // P: the reward shirt, the black shirt that the 10 members who fill their IEC Pass get, with the round IEC PASS stamp
 // beside the IUS print under the collar.
 DESIGNS.P = { ...DESIGNS.V2, stamp: ['art/PASS_G.png', 1.83, 2.2, 1.7, 1.7], mock: 'mock/G_pass.jpg' };
-// Final production variants: official Club Shirt (V2) and 10/10 IEC Pass Reward Shirt (P)
-const ORDER = ['V2', 'P'];
+// Single final production model: decided Club Shirt with 10/10 IEC Pass Reward stamp (P)
+const ORDER = ['P'];
 
 // ---------- state
 const FIT_DEFAULT = { chest: 78, shoulder: 84, length: 84, sleeve: 18, depth: 68 };
@@ -368,7 +350,7 @@ for (const k of Object.keys(FIT_DEFAULT)) {
   const v = parseFloat(qs.get(k));
   if (Number.isFinite(v)) fit[k] = Math.max(FIT_LIMITS[k][0], Math.min(FIT_LIMITS[k][1], Math.round(v)));
 }
-const state = { lang: 'en', design: 'V2', selected: new Set(), hover: null };
+const state = { lang: 'en', design: 'P', selected: new Set(), hover: null };
 const askedShirt = (qs.get('shirt') || '').toUpperCase();
 if (ORDER.includes(askedShirt)) state.design = askedShirt;
 try {
@@ -403,7 +385,9 @@ function renderDesigns() {
   box.parentElement.hidden = ORDER.length < 2; // one shirt: nothing to choose
 }
 function renderSpots() {
-  const ul = $('spots'); ul.textContent = '';
+  const ul = $('spots');
+  if (!ul) return;
+  ul.textContent = '';
   for (const s of SPOTS) {
     const taken = TAKEN.includes(s.id);
     const li = document.createElement('li');
@@ -456,8 +440,8 @@ function inkCopy(im, white) {
   if (white) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height); }
   return c;
 }
-$('logoPick').addEventListener('click', () => $('logoFile').click());
-$('logoFile').addEventListener('change', () => {
+if ($('logoPick')) $('logoPick').addEventListener('click', () => $('logoFile').click());
+if ($('logoFile')) $('logoFile').addEventListener('change', () => {
   const file = $('logoFile').files[0];
   $('logoFile').value = '';
   if (!file) return;
@@ -474,12 +458,12 @@ $('logoFile').addEventListener('change', () => {
   im.onerror = () => { URL.revokeObjectURL(url); $('err').textContent = tx().tryError; $('err').hidden = false; };
   im.src = url;
 });
-$('logoWhite').addEventListener('click', () => {
+if ($('logoWhite')) $('logoWhite').addEventListener('click', () => {
   tryWhite = !tryWhite;
   $('logoWhite').setAttribute('aria-pressed', String(tryWhite));
   paintAll();
 });
-$('logoClear').addEventListener('click', () => {
+if ($('logoClear')) $('logoClear').addEventListener('click', () => {
   for (const id of Object.keys(tryLogos)) delete tryLogos[id];
   $('logoClear').hidden = true;
   paintAll();
