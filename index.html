@@ -340,7 +340,7 @@ const SPOTS = [
 // Each print is [image, x, y, width, height] in inches; back prints are placed as seen from behind.
 const DESIGNS = {
   B: { front: ['art/B_front_seal.png', 0.6, 3.0, 6.0, 5.9], back: ['art/B_back.png', -5.75, 6.1, 11.5, 9.5], nape: ['art/NAPE_B.png', -1.53, 2.45, 3.06, 1.2], fabric: '#f7f7f5', rib: 0xe9ecf0, inner: 0xd9dee5, sheen: '#ffffff', exposure: 0.86, mock: 'mock/B2.jpg' },
-  G: { front: ['art/G_front.png?v=7', 0.7, 4.6, 5.8, 3.33], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], rsleeve: 'art/G_rsleeve.png?v=7', shoulderAccent: true, fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
+  G: { front: ['art/G_front.png?v=8', -0.2, 5.2, 7.0, 4.44], back: ['art/G_back.png', -6.0, 5.8, 12, 10], nape: ['art/NAPE_G.png', -1.53, 2.45, 3.06, 1.2], rsleeve: 'art/G_rsleeve.png?v=7', shoulderAccent: true, fabric: '#161616', rib: 0x1c1c1c, inner: 0x0f0f0f, sheen: '#5e5e5e', exposure: 0.94, mock: 'mock/G.jpg', dark: true },
 };
 // P: the gift shirt, the black shirt that the 10 members who fill their IEC Pass get, with the round IEC PASS stamp
 // beside the IUS print under the collar.
@@ -591,10 +591,17 @@ function paint(side) {
   }
   if (side === 'front' && d.shoulderAccent) {
     g.save();
-    g.strokeStyle = 'rgba(212,168,56,0.92)'; g.lineWidth = 0.08; g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(-4.3, 0.55); g.lineTo(-9.5, 2.08); g.lineTo(-12.3, 4.02); g.stroke();
-    g.strokeStyle = 'rgba(240,242,245,0.5)'; g.lineWidth = 0.045;
-    g.beginPath(); g.moveTo(-6.2, 0.92); g.lineTo(-9.35, 1.84); g.stroke();
+    g.strokeStyle = 'rgba(212,168,56,0.92)'; g.lineWidth = 0.085; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(-4.2, 0.55); g.lineTo(-9.5, 2.08); g.lineTo(-12.6, 4.25); g.stroke();
+    g.strokeStyle = 'rgba(212,168,56,0.45)'; g.lineWidth = 0.04;
+    g.beginPath(); g.moveTo(-5.4, 1.15); g.lineTo(-9.4, 2.34); g.lineTo(-11.8, 4.02); g.stroke();
+    g.strokeStyle = 'rgba(240,242,245,0.58)'; g.lineWidth = 0.045;
+    g.beginPath(); g.moveTo(-6.0, 0.88); g.lineTo(-9.35, 1.84); g.stroke();
+    // Subtle lower-right diagonal gold tech line matching the reference photo
+    g.strokeStyle = 'rgba(212,168,56,0.72)'; g.lineWidth = 0.07;
+    g.beginPath(); g.moveTo(-10.45, 16.8); g.lineTo(-8.9, 23.2); g.stroke();
+    g.strokeStyle = 'rgba(212,168,56,0.35)'; g.lineWidth = 0.035;
+    g.beginPath(); g.moveTo(-10.2, 18.2); g.lineTo(-9.15, 22.5); g.stroke();
     g.restore();
   }
   stitches(g, side, d);
