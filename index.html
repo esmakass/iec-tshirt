@@ -655,12 +655,72 @@ function loadJSON(url) {
   });
 }
 function unpack(b64, T) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new T(u.buffer); }
+function smoothstep(e0, e1, x) {
+  const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+}
 function buildGarment(g) {
   const base = unpack(g.pos, Float32Array);
-  const G = { base, cur: Float32Array.from(base), normal: new Float32Array(base.length), sway: unpack(g.sway, Uint8Array), neck: unpack(g.neck, Uint16Array), panels: [] };
+  const vCount = base.length / 3;
+  const fxSum = new Float32Array(vCount), fySum = new Float32Array(vCount), fCnt = new Uint8Array(vCount);
+  const panelRaw = {};
+  for (const side of ['front', 'back']) {
+    const pid = unpack(g[side].pid, Uint16Array), flat = unpack(g[side].flat, Float32Array);
+    panelRaw[side] = { pid, flat, tri: Uint16Array.from(unpack(g[side].tri, Uint16Array)) };
+    for (let i = 0; i < pid.length; i++) {
+      const p = pid[i];
+      fxSum[p] += Math.abs(flat[2 * i]);
+      fySum[p] += flat[2 * i + 1];
+      fCnt[p]++;
+    }
+  }
+  // Tailor the 3D cloth silhouette into a clean boxy drop-shoulder streetwear cut:
+  // crisp sloped shoulders (no puffy top), straight boxy torso (no waist pinch), shorter hem,
+  // and rigid-rotated wide sleeves draping smoothly downward with zero armpit pinching.
+  let minY = Infinity, maxY = -Infinity;
+  for (let i = 0; i < vCount; i++) {
+    const k = 3 * i;
+    let x = base[k], y = base[k + 1], z = base[k + 2];
+    const c = fCnt[i] || 1, afx = fxSum[i] / c, fy = fySum[i] / c;
+    const sx = x >= 0 ? 1 : -1;
+    let ax = Math.abs(x);
+    // Sleeve mask strictly limited to upper-outer sleeve (never touches lower torso / hem corners)
+    const wSleeve = smoothstep(9.2, 12.0, afx) * (1 - smoothstep(10.0, 13.8, fy));
+    // 1. Clean linear shoulder slope starting seamlessly from collar edge (no collar-side bump)
+    const shTop = smoothstep(6.0, 13.5, y);
+    const shLin = smoothstep(2.6, 10.5, ax);
+    y -= 0.72 * shLin * shTop;
+    ax *= 1 - 0.05 * smoothstep(4.2, 9.8, ax) * shTop;
+    // 2. Straight-sided boxy torso (gentle uniform flare toward hem so sides drop straight)
+    const wHem = smoothstep(6.5, 28.5, fy) * (1 - wSleeve);
+    ax *= 1 + 0.10 * wHem;
+    z *= 1 + 0.04 * wHem;
+    // 3. Clean rigid-like downward sleeve rotation around shoulder-armhole pivot (preserves wide cuff!)
+    if (wSleeve > 0) {
+      const hx = 8.0, hy = 8.4;
+      const dx = ax - hx, dy = y - hy;
+      const ang = 0.33 * wSleeve; // ~19 deg relaxed downward drape
+      const cs = Math.cos(ang), sn = Math.sin(ang);
+      const rx = dx * cs + dy * sn;
+      const ry = -dx * sn + dy * cs;
+      // Gently bring sleeve span in (~7%) while keeping relaxed cuff fullness
+      ax = hx + rx * (1 - 0.08 * wSleeve);
+      y = hy + ry * (1 + 0.04 * wSleeve);
+      z *= 1 + 0.08 * wSleeve;
+    }
+    // 4. Shorter modern streetwear length (applied smoothly below upper chest so collar & logo stay crisp)
+    if (y < 14.0) {
+      const dy = 14.0 - y;
+      y = 14.0 - dy * (0.94 - 0.17 * smoothstep(3.5, 25.0, dy));
+    }
+    base[k] = sx * ax; base[k + 1] = y; base[k + 2] = z;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }
+  const G = { base, cur: Float32Array.from(base), normal: new Float32Array(base.length), sway: unpack(g.sway, Uint8Array), neck: unpack(g.neck, Uint16Array), panels: [], minY, maxY };
   const ao = unpack(g.ao, Uint8Array), all = [];
   for (const side of ['front', 'back']) {
-    const pid = unpack(g[side].pid, Uint16Array), flat = unpack(g[side].flat, Float32Array), tri = Uint16Array.from(unpack(g[side].tri, Uint16Array));
+    const { pid, flat, tri } = panelRaw[side];
     const n = pid.length, uv = new Float32Array(n * 2), col = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
       const x = flat[2 * i], y = flat[2 * i + 1];
@@ -739,7 +799,7 @@ function collar(knit) {
   const d = DESIGNS[state.design];
   const mat = new THREE.MeshPhysicalMaterial({ color: d.rib, roughness: 0.95, envMapIntensity: 0.55, sheen: 1, sheenRoughness: 0.8, sheenColor: new THREE.Color(d.sheen), normalMap: tex, normalScale: new THREE.Vector2(0.6, 0.6) });
   mats.rib.push(mat);
-  const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 220, 0.24, 12, true), mat);
+  const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 220, 0.24, 14, true), mat);
   m.castShadow = m.receiveShadow = true;
   return m;
 }
@@ -800,21 +860,22 @@ function init3d() {
   grd.addColorStop(0, 'rgba(20,18,15,0.34)'); grd.addColorStop(1, 'rgba(20,18,15,0)');
   sg.fillStyle = grd; sg.fillRect(0, 0, 128, 128);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(34, 12), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = Y0 - 30.95; scene.add(shadow);
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = garment.minY - 2.6; scene.add(shadow);
 
+  const midY = (garment.minY + garment.maxY) / 2;
   controls = new OrbitControls(camera, canvas);
-  controls.target.set(0, Y0 - 13.5, 0);
+  controls.target.set(0, midY, 0);
   controls.enablePan = false; controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.minPolarAngle = 1.05; controls.maxPolarAngle = 2.0;
   controls.autoRotate = !reduceMotion; controls.autoRotateSpeed = 1.1;
   controls.addEventListener('start', () => { controls.autoRotate = false; anim = null; pressView(null); });
-  camera.position.set(0, Y0 - 11, 80);
+  camera.position.set(0, midY + 1.8, 80);
   // ?view=back or ?view=<degrees> opens the shirt turned, for links straight to the back
   const askedView = new URLSearchParams(location.search).get('view');
   const viewDeg = askedView === 'back' ? 180 : parseFloat(askedView);
   if (Number.isFinite(viewDeg)) {
     const a = viewDeg * Math.PI / 180;
-    camera.position.set(80 * Math.sin(a), Y0 - 11, 80 * Math.cos(a));
+    camera.position.set(80 * Math.sin(a), midY + 1.8, 80 * Math.cos(a));
     controls.autoRotate = false;
   }
   resize();
@@ -824,7 +885,7 @@ function init3d() {
 }
 function fitDistance() {
   const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight), t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  return aspect < 0.8 ? Math.max(17.2 / t, 15.6 / (t * aspect)) + 1 : Math.max(17.2 / t, 19 / (t * aspect)) + 2; // phones: the sleeves may reach the edges
+  return aspect < 0.8 ? Math.max(14.5 / t, 14.5 / (t * aspect)) + 1 : Math.max(14.5 / t, 16.5 / (t * aspect)) + 2; // phones: the sleeves may reach the edges
 }
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
