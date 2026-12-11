@@ -220,10 +220,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T = {
   en: {
     city: 'Sarajevo', stageTitle: 'The IEC shirt in 3D',
-    title: 'IEC Engineering Club — Reward Shirt (10/10)',
-    lede: 'Official black t-shirt for IEC Engineering Club members in Sarajevo, featuring the 10/10 IEC Pass reward stamp under the collar. Drag to turn the 3D shirt and inspect the front and back.',
+    title: 'IEC Engineering Club Shirt',
+    lede: 'Official black t-shirt for IEC Engineering Club members in Sarajevo, including the 10/10 IEC Pass reward edition. Drag to turn the 3D shirt and inspect the front and back.',
     spotsTitle: 'Sponsor', count: n => `Selected: ${n}`, available: 'Available', taken: 'Active',
-    design: 'Shirt', designs: { B: 'White', O: 'Original', G: 'Design 1', V2: 'Club Shirt', P: 'Reward (10/10)' },
+    design: 'Shirt', designs: { B: 'White', O: 'Original', G: 'Design 1', V2: 'Normal Shirt', P: 'Reward (10/10)' },
     front: 'Front', back: 'Back', spin: 'Rotate', drag: 'Drag to turn the shirt.',
     tryTitle: 'Try a logo', tryHelp: 'Choose one or more spots, then upload the logo. It shows only in this browser and is not sent anywhere.',
     tryUpload: 'Upload logo', tryWhite: 'Print in white', tryClear: 'Remove logo', tryError: 'This file could not be opened. Try PNG, JPG, SVG or WebP.',
@@ -239,10 +239,10 @@ const T = {
   },
   tr: {
     city: 'Saraybosna', stageTitle: 'IEC tişörtü 3D',
-    title: 'IEC Engineering Club — Ödül Tişörtü (10/10)',
-    lede: 'Saraybosna IEC Engineering Club üyeleri için hazırlanan, yaka altında 10/10 IEC Pass ödül damgalı resmi siyah tişört. Ön ve arka yüzü incelemek için 3D tişörtü çevirin.',
+    title: 'IEC Engineering Club Tişörtü',
+    lede: 'Saraybosna IEC Engineering Club üyeleri için hazırlanan resmi siyah tişört ve 10/10 IEC Pass ödül versiyonu. Ön ve arka yüzü incelemek için 3D tişörtü çevirin.',
     spotsTitle: 'Sponsor', count: n => `Seçilen: ${n}`, available: 'Boş', taken: 'Aktif',
-    design: 'Tişört', designs: { B: 'Beyaz', O: 'Orijinal', G: 'Tasarım 1', V2: 'Kulüp Tişörtü', P: 'Ödül (10/10)' },
+    design: 'Tişört', designs: { B: 'Beyaz', O: 'Orijinal', G: 'Tasarım 1', V2: 'Normal Tişört', P: 'Ödül (10/10)' },
     front: 'Ön', back: 'Arka', spin: 'Döndür', drag: 'Tişörtü çevirmek için sürükleyin.',
     tryTitle: 'Logo deneme', tryHelp: 'Bir ya da daha fazla alan seçin, sonra logoyu yükleyin. Logo yalnızca bu tarayıcıda görünür, hiçbir yere gönderilmez.',
     tryUpload: 'Logo yükle', tryWhite: 'Beyaz baskı', tryClear: 'Logoyu kaldır', tryError: 'Bu dosya açılamadı. PNG, JPG, SVG ya da WebP deneyin.',
@@ -258,10 +258,10 @@ const T = {
   },
   bs: {
     city: 'Sarajevo', stageTitle: 'IEC majica u 3D',
-    title: 'IEC Engineering Club — Nagradna Majica (10/10)',
-    lede: 'Službena crna majica za članove IEC Engineering Cluba u Sarajevu sa 10/10 IEC Pass nagradnim pečatom ispod kragne. Povucite da okrenete 3D majicu i pogledate prednji i zadnji dio.',
+    title: 'IEC Engineering Club Majica',
+    lede: 'Službena crna majica za članove IEC Engineering Cluba u Sarajevu, uključujući 10/10 IEC Pass nagradno izdanje. Povucite da okrenete 3D majicu i pogledate prednji i zadnji dio.',
     spotsTitle: 'Sponzor', count: n => `Odabrano: ${n}`, available: 'Slobodno', taken: 'Aktivno',
-    design: 'Majica', designs: { B: 'Bijela', O: 'Original', G: 'Dizajn 1', V2: 'Klubska majica', P: 'Nagrada (10/10)' },
+    design: 'Majica', designs: { B: 'Bijela', O: 'Original', G: 'Dizajn 1', V2: 'Normalna majica', P: 'Nagrada (10/10)' },
     front: 'Naprijed', back: 'Leđa', spin: 'Okreći', drag: 'Povucite da okrenete majicu.',
     tryTitle: 'Probajte logo', tryHelp: 'Odaberite jedno ili više mjesta, a zatim učitajte logo. Logo se vidi samo u ovom pregledniku i nigdje se ne šalje.',
     tryUpload: 'Učitaj logo', tryWhite: 'Bijela štampa', tryClear: 'Ukloni logo', tryError: 'Ova datoteka se ne može otvoriti. Probajte PNG, JPG, SVG ili WebP.',
@@ -338,8 +338,8 @@ const DESIGNS = {
 // P: the reward shirt, the black shirt that the 10 members who fill their IEC Pass get, with the round IEC PASS stamp
 // beside the IUS print under the collar.
 DESIGNS.P = { ...DESIGNS.V2, stamp: ['art/PASS_G.png', 1.83, 2.2, 1.7, 1.7], mock: 'mock/G_pass.jpg' };
-// Single final production model: decided Club Shirt with 10/10 IEC Pass Reward stamp (P)
-const ORDER = ['P'];
+// Final production variants: Normal Shirt (V2) and 10/10 IEC Pass Reward Shirt (P)
+const ORDER = ['V2', 'P'];
 
 // ---------- state
 const FIT_DEFAULT = { chest: 78, shoulder: 84, length: 84, sleeve: 18, depth: 68 };
@@ -350,7 +350,7 @@ for (const k of Object.keys(FIT_DEFAULT)) {
   const v = parseFloat(qs.get(k));
   if (Number.isFinite(v)) fit[k] = Math.max(FIT_LIMITS[k][0], Math.min(FIT_LIMITS[k][1], Math.round(v)));
 }
-const state = { lang: 'en', design: 'P', selected: new Set(), hover: null };
+const state = { lang: 'en', design: 'V2', selected: new Set(), hover: null };
 const askedShirt = (qs.get('shirt') || '').toUpperCase();
 if (ORDER.includes(askedShirt)) state.design = askedShirt;
 try {
@@ -496,7 +496,10 @@ function setDesign(k) {
   if (renderer) renderer.toneMappingExposure = d.exposure;
   paintAll();
   ensureDesign(k).then(() => { if (state.design === k) paintAll(); });
-  if (d.stamp && controls) { viewTo(Math.PI); pressView('back'); } // the gift's stamp sits on the back
+  if (controls) {
+    if (d.stamp) { viewTo(Math.PI); pressView('back'); } // the reward stamp sits on the back
+    else { viewTo(0); pressView('front'); }
+  }
 }
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 // Sets up the spot's own frame on one panel and returns its size. A sleeve spot is drawn on both panels: the back panel
